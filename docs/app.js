@@ -147,7 +147,7 @@ function setup(){
  $('extra').onsubmit=e=>{
    e.preventDefault();const [q,...rest]=[...$('extra').querySelectorAll('input')].map(x=>x.value.trim()),ex=rest.pop()
    if(!q||!ex||rest.includes('')||new Set(rest).size!==4||opts.extra.length>=30)return alert('Quatre réponses distinctes et tous les champs sont requis. Maximum 30 questions.')
-   opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(true)
+   const full=opts.count===+$('count').max;opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(full)
  }
  $('files').innerHTML=tracks.map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
  ;[...$('files').children].forEach((row,i)=>{
@@ -198,7 +198,7 @@ function render(old){
  const head='<div class="qhead"><span>'+names[q.cat]+'</span><span>'+(g.i+1)+' / '+g.total+'</span><strong id="clock"></strong></div><div class="rail"><div id="bar"></div></div>'
  const message=reveal&&!isTV?'<div class="result '+(t.win?'good':'oops')+'"><b>'+(t.win?'BRAVO !':'PERDU !')+'</b><p>'+safe(t.name)+' · '+(t.win?'+'+t.delta+' pts':'On continue !')+'</p></div>':''
  const body='<div class="question"><h2>'+safe(q.q)+'</h2></div><div class="answers">'+answers+'</div>'
- const explain='<div class="explain"><b>'+safe(q.a[q.k])+'</b> · '+safe(q.e)+'</div>'
+ const explain=!reveal?'':'<div class="explain"><b>'+safe(q.a[q.k])+'</b> '+(q.cat===6?safe(q.e.slice(q.a[q.k]?.length)):safe(q.e))+'</div>'
  const bottom=isTV?scoreCards(reveal):'<div class="playerStatus"'+style(t)+'>'+avatars[t.avatar]+' '+safe(t.name)+' · <span data-score="'+(t.score-(reveal?t.delta:0))+'" data-to="'+t.score+'">'+num(t.score)+'</span> pts</div>'
  if(!changed&&$('scoresLive')&&isTV&&old.item?.audio===q.audio){$('scoresLive').innerHTML=bottom;return}
  app.innerHTML='<section class="round '+(changed?'enter':'')+'">'+head+message+(reveal&&!isTV?'':body)+(reveal?explain:isTV?'':'<p class="lock">'+(mine==null?'Touchez une réponse':g.pick!=null?'✓ Réponse verrouillée':'Envoi en cours…')+'</p>')+'<div id="scoresLive">'+bottom+'</div></section>'
