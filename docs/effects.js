@@ -49,6 +49,7 @@ function unlock(){
   if(!ctx){
    ctx=new (window.AudioContext||window.webkitAudioContext)()
    master=ctx.createGain();master.gain.value=$('vol').value/100;master.connect(ctx.destination)
+   preloadVoices()
    fetch('bravos.wav').then(r=>r.arrayBuffer()).then(b=>ctx.decodeAudioData(b)).then(b=>applause=b).catch(()=>{})
   }
   ctx.resume().catch(()=>{})
@@ -75,13 +76,14 @@ function effect(type){
   case 'vote':sweep(700,300,120);break
   case 'next':sweep(120,670,320,0,'triangle');break
   case 'reveal':sweep(460,95,490,0,'triangle');sweep(1600,1300,360,.07);break
+  case 'boing':sweep(149,490,165,0,'triangle',.24);sweep(490,78,470,.15,'triangle',.29);break
   case 'lose':sweep(395,185,230,0,'triangle');sweep(240,70,550,.17,'triangle',.38);break
   case 'podium':playBuffer(applause);sweep(90,185,760);break
   case 'win':for(let i=0;i<6;i++)sweep(900+i*192,1800+i*130,390,i*.057,'sine',.13);break
  }
 }
 $('vol').oninput=()=>{unlock();if(master)master.gain.value=$('vol').value/100}
-$('test').onclick=()=>{unlock();setTimeout(()=>effect('win'),100)}
+$('test').onclick=()=>{unlock();setTimeout(()=>{effect('win');sayResult(true,0)},280)}
 $('sound').innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></svg>'
 $('sound').onclick=()=>{unlock();$('mixer').hidden=!$('mixer').hidden}
 document.addEventListener('click',e=>{if(!e.target.closest('#mixer,#sound'))$('mixer').hidden=true})

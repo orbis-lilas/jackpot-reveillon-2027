@@ -12,6 +12,10 @@ Quiz familial en français pour une télévision et exactement trois équipes. U
 
 Le salon est prévu pour 24 heures à partir de sa création. Le lien du présentateur fonctionne dans le navigateur qui a créé le salon. Conserver le lanceur privé hors du dépôt et ne partager que le QR et le lien joueur. Ne pas ouvrir deux présentateurs en même temps pour éviter un écho sonore.
 
+## Réactions sonores
+
+La télévision annonce le résultat de la manche avec une voix française et huit répliques alternées. Si au moins une équipe réussit, la voix félicite les gagnants. Les cartes indiquent le résultat individuel de chaque équipe. Si tout le monde échoue, la voix lance « Perdu ! ». Dans le menu du haut-parleur, la case **Voix du jeu** est cochée par défaut sur la TV. Sur un téléphone, la cocher pour entendre uniquement son propre résultat. Les répliques et les applaudissements ont été créés avec Sound.
+
 ## Choisir une durée de soirée
 
 Avec les réglages par défaut, les 105 questions prennent au maximum environ 47 minutes, hors aléas réseau. Pour une partie d’environ 15 minutes au plus, choisir 32 questions à 20 secondes. Dès la troisième réponse, la révélation commence. Elle dure 6,5 secondes et donne le classement actualisé.

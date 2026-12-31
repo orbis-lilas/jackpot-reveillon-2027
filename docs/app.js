@@ -23,6 +23,8 @@ try{
  if(isTV)opts=JSON.parse(localStorage.getItem('jackpot:options'))||opts
 }catch{secret=secret||recovery||token()}
 document.body.className=isTV?'tv':'phone'
+$('voice').checked=isTV
+$('voice').onchange=()=>{if($('voice').checked&&!voiceBank.length)preloadVoices()}
 let french=false,loading80=false
 let socket,game,offline=true,stopped=false,delay=450,lastMessage,offset=0,rtt=Infinity,pending,lastTick,alarm,toastTimer,editing=false
 const time=()=>Date.now()+offset
@@ -196,7 +198,7 @@ function scoreCards(reveal){
 function animateScores(){
  const scores=document.querySelectorAll('[data-score]')
  function frame(){
-  const p=Math.min(1,Math.max(0,(time()-game.start-250)/1250))
+  const p=Math.min(1,Math.max(0,(time()-game.start-570)/1410))
   scores.forEach(s=>s.textContent=num(Math.round(+s.dataset.score+(+s.dataset.to- +s.dataset.score)*p)))
   if(p<1&&game.phase==='reveal')requestAnimationFrame(frame)
  }
@@ -213,12 +215,14 @@ function render(old){
  const q=g.item,reveal=g.phase==='reveal',mine=g.pick??pending?.pick
  const answers=q.a.map((x,i)=>'<button data-answer="'+i+'" class="answer a'+i+(mine===i?' picked':'')+(reveal?(i===q.k?' right':' dim'):'')+'" '+(isTV||reveal||mine!=null?'disabled':'')+'><span>'+('ABCD'[i])+'</span>'+safe(x)+(reveal&&i===q.k?' ✓':'')+'</button>').join('')
  const head='<div class="qhead"><span>'+names[q.cat]+'</span><span>'+(g.i+1)+' / '+g.total+'</span><strong id="clock"></strong></div><div class="rail"><div id="bar"></div></div>'
- const message=reveal&&!isTV?'<div class="result '+(t.win?'good':'oops')+'"><b>'+(t.win?'BRAVO !':'PERDU !')+'</b><p>'+safe(t.name)+' · '+(t.win?'+'+t.delta+' pts':'On continue !')+'</p></div>':''
+ if(reveal){
+   app.innerHTML=resultScene(g,t)
+   react(g,t);clock();return
+ }
  const body='<div class="question"><h2>'+safe(q.q)+'</h2></div><div class="answers">'+answers+'</div>'
- const explain=!reveal?'':'<div class="explain"><b>'+safe(q.a[q.k])+'</b> '+(q.cat===6?safe(q.e.slice(q.a[q.k]?.length)):safe(q.e))+'</div>'
  const bottom=isTV?scoreCards(reveal):'<div class="playerStatus"'+style(t)+'>'+avatars[t.avatar]+' '+safe(t.name)+' · <span data-score="'+(t.score-(reveal?t.delta:0))+'" data-to="'+t.score+'">'+num(t.score)+'</span> pts</div>'
  if(!changed&&$('scoresLive')&&isTV&&old.item?.audio===q.audio){$('scoresLive').innerHTML=bottom;return}
- app.innerHTML='<section class="round '+(changed?'enter':'')+'">'+head+message+(reveal&&!isTV?'':body)+(reveal?explain:isTV?'':'<p class="lock">'+(mine==null?'Touchez une réponse':g.pick!=null?'✓ Réponse verrouillée':'Envoi en cours…')+'</p>')+'<div id="scoresLive">'+bottom+'</div></section>'
+ app.innerHTML='<section class="round '+(changed?'enter':'')+'">'+head+body+(isTV?'':'<p class="lock">'+(mine==null?'Touchez une réponse':g.pick!=null?'✓ Réponse verrouillée':'Envoi en cours…')+'</p>')+'<div id="scoresLive">'+bottom+'</div></section>'
  if(!isTV&&!reveal&&mine==null){
    document.querySelectorAll('.answer').forEach(b=>b.onclick=()=>{
     if(pending||game.pick!=null||time()>=g.end||offline)return
@@ -229,11 +233,7 @@ function render(old){
  }
  if(changed){
   lastTick=null
-  if(reveal){
-    animateScores()
-    if(isTV){effect('reveal');if(g.teams.some(x=>x.win)){celebrate();setTimeout(()=>effect('win'),450)}else setTimeout(()=>effect('lose'),300)}
-    else if(t.win){effect('win');celebrate();navigator.vibrate?.(80)}else effect('lose')
-  }else if(isTV&&q.audio){
+  if(isTV&&q.audio){
     playing=playBuffer(clips.get(q.song),Math.max(0,(time()-g.start)/1000))
     if(!playing)send({type:'hint',rev:g.rev})
     else playing.onended=()=>{if(game.rev===g.rev&&time()<g.end-200)send({type:'hint',rev:g.rev})}
