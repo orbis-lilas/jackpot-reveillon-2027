@@ -4,8 +4,8 @@ Quiz familial en français pour une télévision et exactement trois équipes. U
 
 ## Jouer ce soir
 
-1. Sur le Mac relié à la TV, utiliser le lanceur privé **Presentateur.html** livré séparément pour reprendre le salon de la soirée. Pour créer un autre salon, ouvrir [le présentateur](https://isrealontop.github.io/jackpot-reveillon-2027/?tv). Chaque nouveau salon a son propre code et son propre QR.
-2. Sur les téléphones, scanner le QR affiché sur la TV ou saisir le code sur [la page des équipes](https://isrealontop.github.io/jackpot-reveillon-2027/). Choisir un nom, une couleur libre et un avatar. Toucher **On est prêts !**.
+1. Sur le Mac relié à la TV, utiliser le lanceur privé **Presentateur.html** livré séparément pour reprendre le salon de la soirée. Pour créer un autre salon, ouvrir [le présentateur](https://orbis-lilas.github.io/jackpot-reveillon-2027/?tv). Chaque nouveau salon a son propre code et son propre QR.
+2. Sur les téléphones, scanner le QR affiché sur la TV ou saisir le code sur [la page des équipes](https://orbis-lilas.github.io/jackpot-reveillon-2027/). Choisir un nom, une couleur libre et un avatar. Toucher **On est prêts !**.
 3. Sur la TV, cliquer sur le haut-parleur puis **Tester le son**. Régler le volume. Brancher le Mac au secteur et désactiver la mise en veille le temps du jeu si nécessaire.
 4. Dans **Réglages**, vérifier les catégories, leur ordre, le nombre de questions et la durée. Importer les extraits avant de lancer. Fermer avec **Terminé**.
 5. Dès que le compteur affiche **3 / 3**, cliquer sur **Lancer**. Toute la suite est automatique. Garder les onglets ouverts au premier plan. À la fin, choisir **Rejouer dans ce salon** pour garder les équipes et remettre les points à zéro.
@@ -39,7 +39,7 @@ Le lanceur utilise Node.js de l’application ChatGPT sur le Mac, ou une install
 
 ## Hébergement et coût
 
-Le dossier `docs/` de la branche `main` est publié sur [GitHub Pages](https://isrealontop.github.io/jackpot-reveillon-2027/). Le [dépôt public](https://github.com/isrealontop/jackpot-reveillon-2027) contient les sources, y compris les réponses. C’est un jeu familial. Les joueurs ne peuvent pas éditer les scores du serveur, mais une personne consultant le dépôt peut lire les solutions.
+Le dossier `docs/` de la branche `main` est publié sur [GitHub Pages](https://orbis-lilas.github.io/jackpot-reveillon-2027/). Le [dépôt public](https://github.com/orbis-lilas/jackpot-reveillon-2027) contient les sources, y compris les réponses. C’est un jeu familial. Les joueurs ne peuvent pas éditer les scores du serveur, mais une personne consultant le dépôt peut lire les solutions.
 
 Le serveur [Cloudflare Workers](https://jackpot-reveillon-2027.studio-72254d14.workers.dev/) utilise un Durable Object SQLite par salon et des connexions WebSocket sécurisées. Les identifiants aléatoires sont conservés sur les appareils. Le serveur conserve temporairement les noms, avatars, votes, scores, identifiants de session et questions du salon. Éviter les renseignements personnels. Un changement de domaine demande de recréer un salon ou d’utiliser le lanceur de reprise correspondant.
 
@@ -49,7 +49,7 @@ Le déploiement utilise les offres gratuites. Aucun abonnement payant activé. [
 
 - Lancer `node server/lan.cjs` pour jouer localement ou `node --test tests/game.test.mjs` pour vérifier la banque et le moteur.
 - Pour modifier le jeu, installer les dépendances avec `npm install`. Après tout changement du serveur, reconstruire le paquet de secours avec `npm run build`.
-- Pour le test navigateur, installer Chrome et exécuter `npx playwright install webkit`, puis `npm run e2e` avec le serveur local en marche. La commande `node tests/browsers.cjs https://isrealontop.github.io/jackpot-reveillon-2027/` teste le site en ligne dans un salon neuf.
+- Pour le test navigateur, installer Chrome et exécuter `npx playwright install webkit`, puis `npm run e2e` avec le serveur local en marche. La commande `node tests/browsers.cjs https://orbis-lilas.github.io/jackpot-reveillon-2027/` teste le site en ligne dans un salon neuf.
 - Pour republier le serveur depuis un compte autorisé, utiliser `npx wrangler deploy`. Si le domaine change, ajuster la constante `address` dans `docs/app.js` et la variable `ORIGIN` dans `wrangler.toml`. Ne jamais placer de jeton dans le dépôt.
 
 Consulter les [repères de vérification des questions](SOURCES.md) et le [bilan des tests](TESTS.md).
