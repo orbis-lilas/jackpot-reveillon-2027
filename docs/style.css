@@ -175,3 +175,5 @@ summary{cursor:pointer;font-weight:800;color:var(--gold)}
 .logo{margin-bottom:3vh}
 .tv .round .answer:disabled{opacity:1}
 .tv .round .answer.dim{opacity:.38}
+#hitsPanel{font-size:.84em;color:var(--gold);margin-top:.45em}
+.import80,#forget80{cursor:pointer;display:inline-block;margin:0;padding:.58em .9em;color:var(--gold);border:1px solid #ffc96a55;border-radius:1em;background:#100e26}

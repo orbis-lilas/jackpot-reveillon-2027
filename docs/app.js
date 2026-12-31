@@ -23,6 +23,7 @@ try{
  if(isTV)opts=JSON.parse(localStorage.getItem('jackpot:options'))||opts
 }catch{secret=secret||recovery||token()}
 document.body.className=isTV?'tv':'phone'
+let french=false,loading80=false
 let socket,game,offline=true,stopped=false,delay=450,lastMessage,offset=0,rtt=Infinity,pending,lastTick,alarm,toastTimer,editing=false
 const time=()=>Date.now()+offset
 function toast(text){$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4300)}
@@ -30,7 +31,7 @@ function send(obj){if(socket?.readyState===1){socket.send(JSON.stringify(obj));r
 function alertNet(lost){
  offline=lost;document.body.classList.toggle('lost',lost)
  $('status').textContent=lost?'Reconnexion…':isTV?'En direct':code
- if($('launch'))$('launch').disabled=lost||game.teams.filter(x=>x.online).length!==3
+ if($('launch'))$('launch').disabled=loading80||lost||game.teams.filter(x=>x.online).length!==3
 }
 function welcome(reason=''){
  app.innerHTML=logo+'<section class="panel home"><h2>Rejoindre une partie</h2><form id="enter"><label>Code du salon<input id="code" placeholder="ABC234" autocapitalize="characters" maxlength="6" required pattern="[a-zA-Z2-9]{6}" autocomplete="off"></label><button class="gold">Rejoindre →</button></form><p class="note">'+safe(reason)+'</p><a class="quiet" href="?tv">Créer un salon sur la TV ↗</a></section>'
@@ -88,8 +89,22 @@ function lobby(old){
  QR.toCanvas($('qr'),link,{width:500,margin:3,errorCorrectionLevel:'M',color:{dark:'#100d20'}})
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Lien copié')}catch{prompt('Lien des équipes',link)}}
  $('options').onclick=setup
- $('launch').onclick=()=>{unlock();keepAwake();send({type:'start',s:{...opts,audio:ctx?.state==='running'&&master.gain.value>0?[...clips.keys()]:[]}})}
+ $('launch').onclick=()=>{unlock();keepAwake();send({type:'start',s:{...opts,hits:french,audio:ctx&&master.gain.value>0?[...clips.keys()]:[]}})}
+ $('summary').insertAdjacentHTML('afterend','<div id="hitsPanel"><label class="import80" for="hits">♫ Charger le MP3 Bleu blanc hits 80</label><input id="hits" type="file" accept=".mp3,audio/mpeg" hidden><button id="forget80" hidden>Revenir à la sélection initiale</button></div>')
+ $('hits').onchange=async e=>{
+   const f=e.target.files[0];if(!f)return
+   unlock();e.target.value=''
+   if(f.size!==7654340)return toast('Sélectionnez le MP3 Bleu blanc hits 80 de 5 min 19 s.')
+   await loadHits(await f.arrayBuffer(),true)
+ }
+ $('forget80').onclick=async()=>{
+   try{await localMix('delete')}catch{}
+   french=false;clips.clear();summary();$('forget80').hidden=true
+   document.querySelector('.import80').hidden=false
+ }
  summary()
+ if(french){$('forget80').hidden=false;document.querySelector('.import80').hidden=true}
+ else localMix('get').then(data=>{if(data&&!french&&!loading80)loadHits(data,false)}).catch(()=>{})
  }
  $('ready').textContent=ready+' / 3'
  $('teams').innerHTML=Array.from({length:3},(_,i)=>{
@@ -97,10 +112,10 @@ function lobby(old){
  return t?'<div class="slot"'+style(t)+'>'+profile(t)+'<button class="remove" data-id="'+t.id+'" aria-label="Libérer la place">×</button></div>':'<div class="slot empty"><span class="avatar">'+(i+1)+'</span>En attente d’une équipe<span class="dots">•••</span></div>'
  }).join('')
  $('teams').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(confirm('Libérer la place de cette équipe ?'))send({type:'kick',id:b.dataset.id})})
- $('launch').disabled=offline||ready!==3
+ $('launch').disabled=loading80||offline||ready!==3
  if(old&&ready>old.teams.filter(t=>t.online).length)effect('join')
 }
-function summary(){$('summary').textContent=opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   '+clips.size+'/15 extraits'}
+function summary(){if(!$('summary'))return;$('summary').textContent=(french?'Hits 80 · '+Math.min(opts.seconds,15)+' s · ':'')+opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   '+clips.size+'/15 extraits'}
 let selectedColor=0,selectedFace=0
 function join(me){
  if(me&&!editing){
@@ -122,7 +137,7 @@ function join(me){
 }
 function setup(){
  const d=$('settings')
- d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger dans chaque catégorie</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et passent en dernier.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
+ d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger dans chaque catégorie</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>' + (french?'Bleu blanc hits 80 · 15 extraits de 15 secondes conservés dans ce navigateur.':'Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.') + '</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et passent en dernier.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
  function cap(full=false){
    const mx=opts.order.length*15+opts.extra.length
    $('max').textContent=mx;$('count').max=mx
@@ -149,8 +164,10 @@ function setup(){
    if(!q||!ex||rest.includes('')||new Set(rest).size!==4||opts.extra.length>=30)return alert('Quatre réponses distinctes et tous les champs sont requis. Maximum 30 questions.')
    const full=+$('count').value===+$('count').max;opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(full)
  }
- $('files').innerHTML=tracks.map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
- ;[...$('files').children].forEach((row,i)=>{
+ $('files').innerHTML=(french?frenchHits:tracks).map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
+ if(french){
+   $('files').innerHTML=frenchHits.map((t,i)=>'<p>'+(i+1)+' · '+safe(t)+'</p>').join('')
+ }else [...$('files').children].forEach((row,i)=>{
    const b=row.querySelector('button'),f=row.querySelector('input')
    b.onclick=()=>{clips.delete(i);f.value='';b.textContent='Indice'}
    f.onchange=async()=>{
@@ -258,3 +275,44 @@ function podium(){
 }
 if(!/^[A-Z2-9]{6}$/.test(code))welcome()
 else{app.innerHTML=logo+'<p>Connexion au salon…</p>';connect()}
+
+function localMix(op,value){
+ return new Promise((resolve,reject)=>{
+  const db=indexedDB.open('jackpot-local-audio',1)
+  db.onupgradeneeded=()=>db.result.createObjectStore('mix')
+  db.onerror=()=>reject(db.error)
+  db.onsuccess=()=>{
+   const tx=db.result.transaction('mix',op==='get'?'readonly':'readwrite')
+   const store=tx.objectStore('mix')
+   const req=op==='put'?store.put(value,'hits80'):store[op]('hits80')
+   tx.oncomplete=()=>{db.result.close();resolve(req.result)}
+   tx.onabort=()=>{db.result.close();reject(tx.error)}
+  }
+ })
+}
+async function loadHits(bytes,save){
+ if(loading80)return
+ loading80=true;alertNet(offline)
+ const label=document.querySelector('.import80')
+ label.textContent='Découpage des 15 extraits…'
+ try{
+  const decoder=new OfflineAudioContext(2,1,44100)
+  const mix=await decoder.decodeAudioData(bytes.slice(0))
+  if(Math.abs(mix.duration-318.93)>.3)throw Error()
+  const buffers=[]
+  for(let i=0;i<15;i++){
+   const start=Math.round((7.65+20.6*i)*mix.sampleRate)
+   const part=decoder.createBuffer(mix.numberOfChannels,15*mix.sampleRate,mix.sampleRate)
+   for(let c=0;c<mix.numberOfChannels;c++){
+    const dest=part.getChannelData(c)
+    dest.set(mix.getChannelData(c).subarray(start,start+dest.length))
+    for(let n=0;n<4410;n++){dest[n]*=n/4410;dest[dest.length-1-n]*=n/4410}
+   }
+   buffers.push(part)
+  }
+  buffers.forEach((v,i)=>clips.set(i,v));french=true;label.hidden=true
+  $('forget80').hidden=false;summary()
+  if(save)try{await localMix('put',bytes)}catch{toast('Extraits prêts pour cet onglet seulement.')}
+ }catch{toast('Décodage impossible. Vérifiez le fichier MP3.')}
+ finally{loading80=false;alertNet(offline);label.textContent='♫ Charger le MP3 Bleu blanc hits 80'}
+}

@@ -3878,6 +3878,210 @@ var require_ws = __commonJS({
   }
 });
 
+// server/hits.mjs
+var hits;
+var init_hits = __esm({
+  "server/hits.mjs"() {
+    hits = [
+      {
+        "q": "Quel titre de France Gall rend hommage \xE0 la chanteuse de jazz Ella Fitzgerald ?",
+        "a": [
+          "Ella, elle l\u2019a",
+          "Quand la musique est bonne",
+          "Les Sunlights des tropiques",
+          "Tous les cris les S.O.S."
+        ],
+        "k": 0,
+        "e": "Ella, elle l\u2019a \u2014 France Gall",
+        "cat": 6,
+        "song": 0
+      },
+      {
+        "q": "Quel titre de Daniel Balavoine associe un verbe de secours au sentiment amoureux ?",
+        "a": [
+          "Sauver l\u2019amour",
+          "Un autre monde",
+          "L\u2019Envie",
+          "Je te donne"
+        ],
+        "k": 0,
+        "e": "Sauver l\u2019amour \u2014 Daniel Balavoine",
+        "cat": 6,
+        "song": 1
+      },
+      {
+        "q": "Quel titre de Goldman porte un jugement positif sur la musique ?",
+        "a": [
+          "Quand la musique est bonne",
+          "Trois nuits par semaine",
+          "Partenaire particulier",
+          "Pour le plaisir"
+        ],
+        "k": 0,
+        "e": "Quand la musique est bonne \u2014 Jean-Jacques Goldman",
+        "cat": 6,
+        "song": 2
+      },
+      {
+        "q": "Quel tube de T\xE9l\xE9phone imagine une r\xE9alit\xE9 diff\xE9rente de la n\xF4tre ?",
+        "a": [
+          "Un autre monde",
+          "Plus pr\xE8s des \xE9toiles",
+          "Femme lib\xE9r\xE9e",
+          "La Groupie du pianiste"
+        ],
+        "k": 0,
+        "e": "Un autre monde \u2014 T\xE9l\xE9phone",
+        "cat": 6,
+        "song": 3
+      },
+      {
+        "q": "Quel titre d\u2019Indochine \xE9voque une fr\xE9quence nocturne dans un calendrier ?",
+        "a": [
+          "Trois nuits par semaine",
+          "Les Sunlights des tropiques",
+          "Elle a les yeux revolver",
+          "Ella, elle l\u2019a"
+        ],
+        "k": 0,
+        "e": "Trois nuits par semaine \u2014 Indochine",
+        "cat": 6,
+        "song": 4
+      },
+      {
+        "q": "Quel titre du groupe Gold nous rapproche des astres ?",
+        "a": [
+          "Plus pr\xE8s des \xE9toiles",
+          "L\u2019Envie",
+          "Tous les cris les S.O.S.",
+          "Sauver l\u2019amour"
+        ],
+        "k": 0,
+        "e": "Plus pr\xE8s des \xE9toiles \u2014 Gold",
+        "cat": 6,
+        "song": 5
+      },
+      {
+        "q": "Quel tube de Gilbert Montagn\xE9 m\xE9lange anglais et fran\xE7ais pour nous faire danser au soleil ?",
+        "a": [
+          "Les Sunlights des tropiques",
+          "Partenaire particulier",
+          "Je te donne",
+          "Quand la musique est bonne"
+        ],
+        "k": 0,
+        "e": "Les Sunlights des tropiques \u2014 Gilbert Montagn\xE9",
+        "cat": 6,
+        "song": 6
+      },
+      {
+        "q": "Quelle chanson de Johnny Hallyday \xE9crite par Goldman porte un titre synonyme de d\xE9sir ?",
+        "a": [
+          "L\u2019Envie",
+          "Femme lib\xE9r\xE9e",
+          "Pour le plaisir",
+          "Un autre monde"
+        ],
+        "k": 0,
+        "e": "L\u2019Envie \u2014 Johnny Hallyday",
+        "cat": 6,
+        "song": 7
+      },
+      {
+        "q": "Quel tube de synthpop porte le m\xEAme nom que son groupe bordelais ?",
+        "a": [
+          "Partenaire particulier",
+          "Elle a les yeux revolver",
+          "La Groupie du pianiste",
+          "Trois nuits par semaine"
+        ],
+        "k": 0,
+        "e": "Partenaire particulier \u2014 Partenaire Particulier",
+        "cat": 6,
+        "song": 8
+      },
+      {
+        "q": "Quel succ\xE8s de Cookie Dingler \xE9voque l\u2019ind\xE9pendance f\xE9minine ?",
+        "a": [
+          "Femme lib\xE9r\xE9e",
+          "Tous les cris les S.O.S.",
+          "Ella, elle l\u2019a",
+          "Plus pr\xE8s des \xE9toiles"
+        ],
+        "k": 0,
+        "e": "Femme lib\xE9r\xE9e \u2014 Cookie Dingler",
+        "cat": 6,
+        "song": 9
+      },
+      {
+        "q": "Quel titre de Marc Lavoine compare un regard \xE0 une arme ?",
+        "a": [
+          "Elle a les yeux revolver",
+          "Je te donne",
+          "Sauver l\u2019amour",
+          "Les Sunlights des tropiques"
+        ],
+        "k": 0,
+        "e": "Elle a les yeux revolver \u2014 Marc Lavoine",
+        "cat": 6,
+        "song": 10
+      },
+      {
+        "q": "Quel titre de Daniel Balavoine contient un signal international de d\xE9tresse ?",
+        "a": [
+          "Tous les cris les S.O.S.",
+          "Pour le plaisir",
+          "Quand la musique est bonne",
+          "L\u2019Envie"
+        ],
+        "k": 0,
+        "e": "Tous les cris les S.O.S. \u2014 Daniel Balavoine",
+        "cat": 6,
+        "song": 11
+      },
+      {
+        "q": "Quel duo franco-anglais de Goldman et Michael Jones \xE9voque le partage ?",
+        "a": [
+          "Je te donne",
+          "La Groupie du pianiste",
+          "Un autre monde",
+          "Partenaire particulier"
+        ],
+        "k": 0,
+        "e": "Je te donne \u2014 Jean-Jacques Goldman et Michael Jones",
+        "cat": 6,
+        "song": 12
+      },
+      {
+        "q": "Quel tube d\u2019Herbert L\xE9onard \xE9voque le bonheur de faire quelque chose gratuitement, juste par envie ?",
+        "a": [
+          "Pour le plaisir",
+          "Ella, elle l\u2019a",
+          "Trois nuits par semaine",
+          "Femme lib\xE9r\xE9e"
+        ],
+        "k": 0,
+        "e": "Pour le plaisir \u2014 Herbert L\xE9onard",
+        "cat": 6,
+        "song": 13
+      },
+      {
+        "q": "Quel titre de Michel Berger raconte l\u2019attente d\u2019une admiratrice d\u2019un musicien ?",
+        "a": [
+          "La Groupie du pianiste",
+          "Sauver l\u2019amour",
+          "Plus pr\xE8s des \xE9toiles",
+          "Elle a les yeux revolver"
+        ],
+        "k": 0,
+        "e": "La Groupie du pianiste \u2014 Michel Berger",
+        "cat": 6,
+        "song": 14
+      }
+    ];
+  }
+});
+
 // server/bank.mjs
 var bank;
 var init_bank = __esm({
@@ -4018,7 +4222,7 @@ function prepare(s) {
   });
   const pools = s.order.map((i) => {
     check(Number.isInteger(i) && i >= 0 && i < 7);
-    const items = bank.filter((x) => x.cat === i);
+    const items = i === 6 && s.hits ? [...hits] : bank.filter((x) => x.cat === i);
     return s.mix ? shuffle(items) : items;
   });
   let count = s.count;
@@ -4045,6 +4249,7 @@ function open(g, now) {
     g.end = 0;
     return;
   }
+  g.duration = g.hits && g.deck[g.i].cat === 6 ? Math.min(15e3, g.normal) : g.normal || g.duration;
   g.phase = "play";
   g.start = now;
   g.end = now + g.duration;
@@ -4088,7 +4293,8 @@ function act(g, user, m, online, now = Date.now()) {
       check(g.teams.length === 3 && g.teams.every((t2) => online(t2.token)), "Il faut trois \xE9quipes connect\xE9es.");
       check(Number.isInteger(m.s.seconds) && m.s.seconds >= 5 && m.s.seconds <= 60);
       g.deck = prepare(m.s);
-      g.duration = m.s.seconds * 1e3;
+      g.hits = !!m.s.hits;
+      g.normal = m.s.seconds * 1e3;
       g.round++;
       g.i = -1;
       open(g, now);
@@ -4158,6 +4364,7 @@ function view(g, u, online) {
 var fresh;
 var init_game = __esm({
   "server/game.mjs"() {
+    init_hits();
     init_bank();
     fresh = () => ({ phase: "lobby", teams: [], rev: 0, round: 0, expires: Date.now() + 864e5 });
   }

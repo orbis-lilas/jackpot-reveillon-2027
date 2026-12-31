@@ -1,3 +1,4 @@
+import {hits} from './hits.mjs'
 import {bank} from './bank.mjs';
 export const fresh = () => ({phase:'lobby',teams:[],rev:0,round:0,expires:Date.now()+86400000});
 function check(v,msg='Commande invalide'){if(!v) throw Error(msg)}
@@ -21,7 +22,7 @@ function prepare(s){
   })
   const pools=s.order.map(i=>{
     check(Number.isInteger(i)&&i>=0&&i<7)
-    const items=bank.filter(x=>x.cat===i)
+    const items=i===6&&s.hits?[...hits]:bank.filter(x=>x.cat===i)
     return s.mix?shuffle(items):items
   })
   let count=s.count
@@ -39,6 +40,7 @@ export function points(ms,limit){return Math.max(500,Math.min(1000,1000-Math.rou
 function open(g,now){
   g.i++;g.answers={};g.rev++
   if(g.i===g.deck.length){g.phase='podium';g.start=now;g.end=0;return}
+  g.duration=g.hits&&g.deck[g.i].cat===6?Math.min(15000,g.normal):g.normal||g.duration
   g.phase='play';g.start=now;g.end=now+g.duration
 }
 function reveal(g,now){
@@ -71,7 +73,7 @@ export function act(g,user,m,online,now=Date.now()){
     if(m.type==='start' && g.phase==='lobby'){
       check(g.teams.length===3&&g.teams.every(t=>online(t.token)),'Il faut trois équipes connectées.')
       check(Number.isInteger(m.s.seconds)&&m.s.seconds>=5&&m.s.seconds<=60)
-      g.deck=prepare(m.s);g.duration=m.s.seconds*1000;g.round++;g.i=-1
+      g.deck=prepare(m.s);g.hits=!!m.s.hits;g.normal=m.s.seconds*1000;g.round++;g.i=-1
       open(g,now);return
     }
     if(m.type==='reset'&&g.phase==='podium'){
