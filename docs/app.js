@@ -147,7 +147,7 @@ function setup(){
  $('extra').onsubmit=e=>{
    e.preventDefault();const [q,...rest]=[...$('extra').querySelectorAll('input')].map(x=>x.value.trim()),ex=rest.pop()
    if(!q||!ex||rest.includes('')||new Set(rest).size!==4||opts.extra.length>=30)return alert('Quatre réponses distinctes et tous les champs sont requis. Maximum 30 questions.')
-   const full=opts.count===+$('count').max;opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(full)
+   const full=+$('count').value===+$('count').max;opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(full)
  }
  $('files').innerHTML=tracks.map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
  ;[...$('files').children].forEach((row,i)=>{
