@@ -1,0 +1,14 @@
+name = "jackpot-reveillon-2027"
+main = "server/worker.mjs"
+compatibility_date = "2026-01-01"
+workers_dev = true
+[vars]
+ORIGIN = "https://isrealontop.github.io"
+[[durable_objects.bindings]]
+name = "SALONS"
+class_name = "Salon"
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Salon"]
+[assets]
+directory = "./docs"
