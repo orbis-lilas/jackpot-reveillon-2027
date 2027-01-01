@@ -58,3 +58,19 @@ test('partie intégrale, fin anticipée, classement, replay',()=>{
  act(g,owner,{type:'start',s:{...s,order:[],count:1,extra:[{q:'Qui ?',a:['a','b','c','d'],k:2,e:'C'}]}},all)
  assert.equal(g.deck[0].a[g.deck[0].k],'c')
 })
+test('Édition 2 : titres, interprètes et extraits restent associés après mélange',()=>{
+ for(const edition of [1,2]){
+  const g=create()
+  act(g,owner,{type:'start',s:{...s,edition,hits:true,audio:Array.from({length:15},(_,i)=>i)}},all,100)
+  assert.equal(g.deck.length,105)
+  for(const item of g.deck){
+   const ref=bank.find(x=>x.q===item.q)
+   assert.equal(item.a[item.k],ref.a[ref.k])
+   assert.equal(item.audio,edition===2&&ref.cat===6)
+   if(ref.cat===6){
+    assert.equal(item.song,ref.song)
+    assert.equal(item.e,item.a[item.k]+' — '+item.q.split('« ')[1].split(' »')[0])
+   }
+  }
+ }
+})

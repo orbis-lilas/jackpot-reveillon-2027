@@ -3878,320 +3878,116 @@ var require_ws = __commonJS({
   }
 });
 
-// server/hits.mjs
-var hits;
-var init_hits = __esm({
-  "server/hits.mjs"() {
-    hits = [
-      {
-        "q": "Quel titre de France Gall rend hommage \xE0 la chanteuse de jazz Ella Fitzgerald ?",
-        "a": [
-          "Ella, elle l\u2019a",
-          "Quand la musique est bonne",
-          "Les Sunlights des tropiques",
-          "Tous les cris les S.O.S."
-        ],
-        "k": 0,
-        "e": "Ella, elle l\u2019a \u2014 France Gall",
-        "cat": 6,
-        "song": 0
-      },
-      {
-        "q": "Quel titre de Daniel Balavoine associe un verbe de secours au sentiment amoureux ?",
-        "a": [
-          "Sauver l\u2019amour",
-          "Un autre monde",
-          "L\u2019Envie",
-          "Je te donne"
-        ],
-        "k": 0,
-        "e": "Sauver l\u2019amour \u2014 Daniel Balavoine",
-        "cat": 6,
-        "song": 1
-      },
-      {
-        "q": "Quel titre de Goldman porte un jugement positif sur la musique ?",
-        "a": [
-          "Quand la musique est bonne",
-          "Trois nuits par semaine",
-          "Partenaire particulier",
-          "Pour le plaisir"
-        ],
-        "k": 0,
-        "e": "Quand la musique est bonne \u2014 Jean-Jacques Goldman",
-        "cat": 6,
-        "song": 2
-      },
-      {
-        "q": "Quel tube de T\xE9l\xE9phone imagine une r\xE9alit\xE9 diff\xE9rente de la n\xF4tre ?",
-        "a": [
-          "Un autre monde",
-          "Plus pr\xE8s des \xE9toiles",
-          "Femme lib\xE9r\xE9e",
-          "La Groupie du pianiste"
-        ],
-        "k": 0,
-        "e": "Un autre monde \u2014 T\xE9l\xE9phone",
-        "cat": 6,
-        "song": 3
-      },
-      {
-        "q": "Quel titre d\u2019Indochine \xE9voque une fr\xE9quence nocturne dans un calendrier ?",
-        "a": [
-          "Trois nuits par semaine",
-          "Les Sunlights des tropiques",
-          "Elle a les yeux revolver",
-          "Ella, elle l\u2019a"
-        ],
-        "k": 0,
-        "e": "Trois nuits par semaine \u2014 Indochine",
-        "cat": 6,
-        "song": 4
-      },
-      {
-        "q": "Quel titre du groupe Gold nous rapproche des astres ?",
-        "a": [
-          "Plus pr\xE8s des \xE9toiles",
-          "L\u2019Envie",
-          "Tous les cris les S.O.S.",
-          "Sauver l\u2019amour"
-        ],
-        "k": 0,
-        "e": "Plus pr\xE8s des \xE9toiles \u2014 Gold",
-        "cat": 6,
-        "song": 5
-      },
-      {
-        "q": "Quel tube de Gilbert Montagn\xE9 m\xE9lange anglais et fran\xE7ais pour nous faire danser au soleil ?",
-        "a": [
-          "Les Sunlights des tropiques",
-          "Partenaire particulier",
-          "Je te donne",
-          "Quand la musique est bonne"
-        ],
-        "k": 0,
-        "e": "Les Sunlights des tropiques \u2014 Gilbert Montagn\xE9",
-        "cat": 6,
-        "song": 6
-      },
-      {
-        "q": "Quelle chanson de Johnny Hallyday \xE9crite par Goldman porte un titre synonyme de d\xE9sir ?",
-        "a": [
-          "L\u2019Envie",
-          "Femme lib\xE9r\xE9e",
-          "Pour le plaisir",
-          "Un autre monde"
-        ],
-        "k": 0,
-        "e": "L\u2019Envie \u2014 Johnny Hallyday",
-        "cat": 6,
-        "song": 7
-      },
-      {
-        "q": "Quel tube de synthpop porte le m\xEAme nom que son groupe bordelais ?",
-        "a": [
-          "Partenaire particulier",
-          "Elle a les yeux revolver",
-          "La Groupie du pianiste",
-          "Trois nuits par semaine"
-        ],
-        "k": 0,
-        "e": "Partenaire particulier \u2014 Partenaire Particulier",
-        "cat": 6,
-        "song": 8
-      },
-      {
-        "q": "Quel succ\xE8s de Cookie Dingler \xE9voque l\u2019ind\xE9pendance f\xE9minine ?",
-        "a": [
-          "Femme lib\xE9r\xE9e",
-          "Tous les cris les S.O.S.",
-          "Ella, elle l\u2019a",
-          "Plus pr\xE8s des \xE9toiles"
-        ],
-        "k": 0,
-        "e": "Femme lib\xE9r\xE9e \u2014 Cookie Dingler",
-        "cat": 6,
-        "song": 9
-      },
-      {
-        "q": "Quel titre de Marc Lavoine compare un regard \xE0 une arme ?",
-        "a": [
-          "Elle a les yeux revolver",
-          "Je te donne",
-          "Sauver l\u2019amour",
-          "Les Sunlights des tropiques"
-        ],
-        "k": 0,
-        "e": "Elle a les yeux revolver \u2014 Marc Lavoine",
-        "cat": 6,
-        "song": 10
-      },
-      {
-        "q": "Quel titre de Daniel Balavoine contient un signal international de d\xE9tresse ?",
-        "a": [
-          "Tous les cris les S.O.S.",
-          "Pour le plaisir",
-          "Quand la musique est bonne",
-          "L\u2019Envie"
-        ],
-        "k": 0,
-        "e": "Tous les cris les S.O.S. \u2014 Daniel Balavoine",
-        "cat": 6,
-        "song": 11
-      },
-      {
-        "q": "Quel duo franco-anglais de Goldman et Michael Jones \xE9voque le partage ?",
-        "a": [
-          "Je te donne",
-          "La Groupie du pianiste",
-          "Un autre monde",
-          "Partenaire particulier"
-        ],
-        "k": 0,
-        "e": "Je te donne \u2014 Jean-Jacques Goldman et Michael Jones",
-        "cat": 6,
-        "song": 12
-      },
-      {
-        "q": "Quel tube d\u2019Herbert L\xE9onard \xE9voque le bonheur de faire quelque chose gratuitement, juste par envie ?",
-        "a": [
-          "Pour le plaisir",
-          "Ella, elle l\u2019a",
-          "Trois nuits par semaine",
-          "Femme lib\xE9r\xE9e"
-        ],
-        "k": 0,
-        "e": "Pour le plaisir \u2014 Herbert L\xE9onard",
-        "cat": 6,
-        "song": 13
-      },
-      {
-        "q": "Quel titre de Michel Berger raconte l\u2019attente d\u2019une admiratrice d\u2019un musicien ?",
-        "a": [
-          "La Groupie du pianiste",
-          "Sauver l\u2019amour",
-          "Plus pr\xE8s des \xE9toiles",
-          "Elle a les yeux revolver"
-        ],
-        "k": 0,
-        "e": "La Groupie du pianiste \u2014 Michel Berger",
-        "cat": 6,
-        "song": 14
-      }
-    ];
-  }
-});
-
 // server/bank.mjs
 var bank;
 var init_bank = __esm({
   "server/bank.mjs"() {
     bank = [
-      { "q": "Quelle est la capitale du Canada ?", "a": ["Toronto", "Ottawa", "Montr\xE9al", "Vancouver"], "k": 1, "e": "Ottawa se trouve en Ontario, \xE0 la fronti\xE8re du Qu\xE9bec.", "cat": 0 },
-      { "q": "Quel est le plus grand oc\xE9an du monde ?", "a": ["Atlantique", "Indien", "Pacifique", "Arctique"], "k": 2, "e": "Le Pacifique s\xE9pare notamment l\u2019Asie et les Am\xE9riques.", "cat": 0 },
-      { "q": "Quel animal figure sur le logo du WWF ?", "a": ["Panda g\xE9ant", "Tigre", "\xC9l\xE9phant", "Ours polaire"], "k": 0, "e": "Le panda noir et blanc est son embl\xE8me depuis 1961.", "cat": 0 },
-      { "q": "Dans quel pays se trouve la ville de Kyoto ?", "a": ["Chine", "Cor\xE9e du Sud", "Japon", "Tha\xEFlande"], "k": 2, "e": "Kyoto fut la capitale imp\xE9riale du Japon pendant plus de mille ans.", "cat": 0 },
-      { "q": "Lequel de ces m\xE9taux est liquide \xE0 20 \xB0C sous pression normale ?", "a": ["Fer", "Mercure", "Cuivre", "Aluminium"], "k": 1, "e": "Le mercure fond vers \u221239 \xB0C.", "cat": 0 },
-      { "q": "Quel est l\u2019ingr\xE9dient principal du guacamole ?", "a": ["Concombre", "Avocat", "Courgette", "Petit pois"], "k": 1, "e": "La chair de l\u2019avocat donne au guacamole sa texture cr\xE9meuse.", "cat": 0 },
-      { "q": "Quelle plan\xE8te est surnomm\xE9e la plan\xE8te rouge ?", "a": ["V\xE9nus", "Mars", "Jupiter", "Mercure"], "k": 1, "e": "La couleur rouge\xE2tre de Mars vient notamment des oxydes de fer de sa surface.", "cat": 0 },
-      { "q": "Quel est le plus long fleuve coulant enti\xE8rement en France m\xE9tropolitaine ?", "a": ["La Seine", "La Loire", "Le Rh\xF4ne", "La Garonne"], "k": 1, "e": "La Loire rejoint l\u2019Atlantique pr\xE8s de Saint-Nazaire.", "cat": 0 },
-      { "q": "Quel gaz les plantes utilisent-elles pour fabriquer des sucres par photosynth\xE8se ?", "a": ["Oxyg\xE8ne", "Azote", "Dioxyde de carbone", "H\xE9lium"], "k": 2, "e": "Elles utilisent le carbone du CO\u2082 et lib\xE8rent du dioxyg\xE8ne.", "cat": 0 },
-      { "q": "Quelle est la monnaie officielle du Japon ?", "a": ["Yuan", "Won", "Yen", "Dollar"], "k": 2, "e": "Le yen s\u2019\xE9crit avec le symbole \xA5.", "cat": 0 },
-      { "q": "Quel peintre a r\xE9alis\xE9 La Nuit \xE9toil\xE9e ?", "a": ["Claude Monet", "Vincent van Gogh", "Pablo Picasso", "Salvador Dal\xED"], "k": 1, "e": "Van Gogh l\u2019a peinte en 1889 \xE0 Saint-R\xE9my-de-Provence.", "cat": 0 },
-      { "q": "Quelle ville est surnomm\xE9e la Ville \xE9ternelle ?", "a": ["Ath\xE8nes", "Rome", "Paris", "Istanbul"], "k": 1, "e": "Le surnom de Rome remonte \xE0 l\u2019Antiquit\xE9.", "cat": 0 },
-      { "q": "Quel est le symbole chimique de l\u2019or ?", "a": ["Ag", "Fe", "Au", "O"], "k": 2, "e": "Au vient du mot latin aurum.", "cat": 0 },
-      { "q": "Quel est le plus grand d\xE9sert chaud du monde ?", "a": ["Gobi", "Kalahari", "Sahara", "Atacama"], "k": 2, "e": "Le Sahara s\u2019\xE9tend sur une grande partie de l\u2019Afrique du Nord.", "cat": 0 },
-      { "q": "Quelle langue parle-t-on principalement au Br\xE9sil ?", "a": ["Espagnol", "Portugais", "Fran\xE7ais", "Anglais"], "k": 1, "e": "Le Br\xE9sil est le plus grand pays lusophone du monde.", "cat": 0 },
-      { "q": "Quel acteur joue Jack dans le film Titanic ?", "a": ["Brad Pitt", "Leonardo DiCaprio", "Tom Cruise", "Matt Damon"], "k": 1, "e": "Leonardo DiCaprio joue Jack face \xE0 Kate Winslet, qui incarne Rose.", "cat": 1 },
-      { "q": "Dans quelle saga trouve-t-on le personnage de Dark Vador ?", "a": ["Star Trek", "Harry Potter", "Star Wars", "Le Seigneur des anneaux"], "k": 2, "e": "Dark Vador appara\xEEt d\xE8s le premier film sorti en 1977.", "cat": 1 },
-      { "q": "Dans quelle \xE9cole Harry Potter entre-t-il \xE0 onze ans ?", "a": ["Beauxb\xE2tons", "Poudlard", "Durmstrang", "Ilvermorny"], "k": 1, "e": "Poudlard est le nom fran\xE7ais de Hogwarts.", "cat": 1 },
-      { "q": "Qui incarne Tony Stark dans Iron Man en 2008 ?", "a": ["Chris Evans", "Robert Downey Jr.", "Chris Hemsworth", "Mark Ruffalo"], "k": 1, "e": "Robert Downey Jr. a lanc\xE9 l\u2019univers cin\xE9matographique Marvel avec ce r\xF4le.", "cat": 1 },
-      { "q": "Dans quelle s\xE9rie trouve-t-on le caf\xE9 Central Perk ?", "a": ["How I Met Your Mother", "Friends", "The Office", "Brooklyn Nine-Nine"], "k": 1, "e": "Les six amis s\u2019y retrouvent sur le fameux canap\xE9 orange.", "cat": 1 },
-      { "q": "Dans quel film un poisson-clown traverse-t-il l\u2019oc\xE9an pour retrouver son fils ?", "a": ["L\xE0-haut", "Ratatouille", "Le Monde de Nemo", "Toy Story"], "k": 2, "e": "Marin part \xE0 la recherche de Nemo avec Dory.", "cat": 1 },
-      { "q": "Qui incarne Jack Sparrow dans les films Pirates des Cara\xEFbes ?", "a": ["Orlando Bloom", "Johnny Depp", "Hugh Jackman", "Jude Law"], "k": 1, "e": "Johnny Depp joue le capitaine du Black Pearl.", "cat": 1 },
-      { "q": "Quelle s\xE9rie se d\xE9roule \xE0 Hawkins, dans l\u2019Indiana ?", "a": ["Dark", "Stranger Things", "The Walking Dead", "Lost"], "k": 1, "e": "Le laboratoire de Hawkins est au c\u0153ur de Stranger Things.", "cat": 1 },
-      { "q": "Quel ogre partage ses aventures avec un \xE2ne bavard ?", "a": ["Shrek", "Gargantua", "Hagrid", "Ob\xE9lix"], "k": 0, "e": "Shrek vit dans un marais dont il veut retrouver la tranquillit\xE9.", "cat": 1 },
-      { "q": "Quel costume de super-h\xE9ros porte Peter Parker ?", "a": ["Batman", "Iron Man", "Spider-Man", "Superman"], "k": 2, "e": "Une morsure d\u2019araign\xE9e transforme Peter en Spider-Man.", "cat": 1 },
-      { "q": "Dans quel jeu t\xE9l\xE9vis\xE9 le banquier propose-t-il de racheter une bo\xEEte ?", "a": ["Le Maillon faible", "\xC0 prendre ou \xE0 laisser", "N\u2019oubliez pas les paroles", "Questions pour un champion"], "k": 1, "e": "Le candidat peut conserver sa bo\xEEte ou accepter l\u2019offre du banquier.", "cat": 1 },
-      { "q": "Dans quel film Tom Hanks traverse-t-il les \xC9tats-Unis en courant ?", "a": ["Forrest Gump", "Rain Man", "Philadelphia", "Seul au monde"], "k": 0, "e": "Forrest se met \xE0 courir et poursuit sa route pendant plus de trois ans.", "cat": 1 },
-      { "q": "Quelle famille de dessin anim\xE9 habite \xE0 Springfield avec le b\xE9b\xE9 Maggie ?", "a": ["Les Griffin", "Les Simpson", "Les Pierrafeu", "Les Jetson"], "k": 1, "e": "Maggie est la petite s\u0153ur de Bart et Lisa Simpson.", "cat": 1 },
-      { "q": "Quel acteur incarne le personnage principal de Mr. Bean ?", "a": ["Ricky Gervais", "Rowan Atkinson", "Hugh Laurie", "Sacha Baron Cohen"], "k": 1, "e": "Rowan Atkinson a aussi jou\xE9 l\u2019espion Johnny English.", "cat": 1 },
-      { "q": "Dans quel film Buzz l\u2019\xC9clair rencontre-t-il Woody ?", "a": ["Cars", "Toy Story", "Monstres & Cie", "WALL-E"], "k": 1, "e": "Le ranger de l\u2019espace rejoint les jouets d\u2019Andy dans Toy Story.", "cat": 1 },
-      { "q": "Quel animal produit des crottes en forme de cubes ?", "a": ["Le koala", "Le wombat", "Le lapin", "Le lama"], "k": 1, "e": "La forme se dessine dans l\u2019intestin du wombat, un marsupial australien.", "cat": 2 },
-      { "q": "Quel animal national de l\u2019\xC9cosse serait difficile \xE0 photographier ?", "a": ["Le dragon", "Le ph\xE9nix", "La licorne", "Le griffon"], "k": 2, "e": "La licorne figure m\xEAme sur les armoiries royales.", "cat": 2 },
-      { "q": "Chez quel animal le m\xE2le porte-t-il les petits dans une poche ?", "a": ["L\u2019hippocampe", "Le kangourou", "Le panda", "Le manchot"], "k": 0, "e": "La femelle d\xE9pose ses \u0153ufs dans la poche du m\xE2le.", "cat": 2 },
-      { "q": "Qu\u2019est-ce qui donne sa couleur au flamant rose ?", "a": ["Le soleil", "Le sel", "Les pigments de sa nourriture", "La couleur de l\u2019eau"], "k": 2, "e": "Les carot\xE9no\xEFdes des algues et de petits crustac\xE9s colorent ses plumes.", "cat": 2 },
-      { "q": "O\xF9 la loutre de mer peut-elle ranger son caillou pr\xE9f\xE9r\xE9 ?", "a": ["Sous sa patte avant", "Dans son oreille", "Dans sa queue", "Sur son nez"], "k": 0, "e": "Elle a un pli de peau sous chaque patte avant qui lui sert de poche.", "cat": 2 },
-      { "q": "Quel mot peut-on former avec toutes les lettres de CHIEN ?", "a": ["CH\xCANE", "NICHE", "CHA\xCENE", "CHIC"], "k": 1, "e": "Les lettres changent de place sans rien ajouter ni retirer.", "cat": 2 },
-      { "q": "Un train \xE9lectrique roule vers le sud en marche normale. O\xF9 part la fum\xE9e de son moteur ?", "a": ["Vers le nord", "Vers le sud", "Vers l\u2019ouest", "Il n\u2019y a pas de fum\xE9e"], "k": 3, "e": "Un moteur \xE9lectrique ne br\xFBle pas de carburant pour avancer.", "cat": 2 },
-      { "q": "Combien de mois d\u2019une ann\xE9e ont au moins 28 jours ?", "a": ["Un", "Deux", "Onze", "Douze"], "k": 3, "e": "M\xEAme f\xE9vrier en compte au moins 28.", "cat": 2 },
-      { "q": "Vous doublez la personne class\xE9e deuxi\xE8me. Quelle est votre place juste apr\xE8s ?", "a": ["Premi\xE8re", "Deuxi\xE8me", "Troisi\xE8me", "Derni\xE8re"], "k": 1, "e": "Vous prenez sa place. La personne en t\xEAte est toujours devant.", "cat": 2 },
-      { "q": "Que p\xE8se le plus lourd dans la m\xEAme cuisine ?", "a": ["1 kg de plumes", "1 kg de plomb", "M\xEAme poids", "\xC7a d\xE9pend de la couleur"], "k": 2, "e": "Un kilo reste un kilo. Les plumes prennent simplement plus de place.", "cat": 2 },
-      { "q": "Un coq pond un \u0153uf sur le toit. De quel c\xF4t\xE9 roule-t-il ?", "a": ["\xC0 gauche", "\xC0 droite", "Vers la goutti\xE8re", "Il n\u2019y a pas d\u2019\u0153uf"], "k": 3, "e": "Seule la poule pond des \u0153ufs.", "cat": 2 },
-      { "q": "Combien de fois peut-on soustraire 10 \xE0 100 avant que le nombre de d\xE9part change ?", "a": ["Une fois", "Deux fois", "Dix fois", "Jamais"], "k": 0, "e": "D\xE8s la premi\xE8re soustraction, il reste 90.", "cat": 2 },
-      { "q": "Qui gagne la course dans la fable de La Fontaine o\xF9 le li\xE8vre prend son temps ?", "a": ["Un renard", "Une tortue", "Un escargot", "Un h\xE9risson"], "k": 1, "e": "La tortue avance sans s\u2019arr\xEAter et franchit la ligne la premi\xE8re.", "cat": 2 },
-      { "q": "Deux p\xE8res et deux fils sont trois personnes. Comment est-ce possible ?", "a": ["Trois fr\xE8res", "Un p\xE8re et ses jumeaux", "Grand-p\xE8re, p\xE8re et fils", "Trois cousins"], "k": 2, "e": "La personne du milieu est \xE0 la fois p\xE8re et fils.", "cat": 2 },
-      { "q": "Que peut-on casser sans le toucher, simplement en parlant ?", "a": ["Le silence", "Un verre blind\xE9", "Le plafond", "Un coffre-fort"], "k": 0, "e": "D\xE8s qu\u2019un son se fait entendre, le silence est rompu.", "cat": 2 },
-      { "q": "Quel pays a adopt\xE9 l\u2019euro le 1\u1D49\u02B3 janvier 2026 ?", "a": ["La Su\xE8de", "La Bulgarie", "La Pologne", "La Hongrie"], "k": 1, "e": "La Bulgarie est devenue le 21\u1D49 membre de la zone euro.", "cat": 3 },
-      { "q": "Quel animal a pris le relais du Serpent au Nouvel An chinois en f\xE9vrier 2026 ?", "a": ["Le Dragon", "Le Chien", "Le Cheval", "Le Singe"], "k": 2, "e": "L\u2019ann\xE9e du Cheval a commenc\xE9 le 17 f\xE9vrier.", "cat": 3 },
-      { "q": "Quel pays a accueilli les Jeux olympiques d\u2019hiver de Milan-Cortina ?", "a": ["La Suisse", "La France", "L\u2019Autriche", "L\u2019Italie"], "k": 3, "e": "Milan et Cortina d\u2019Ampezzo se trouvent dans le nord de l\u2019Italie.", "cat": 3 },
-      { "q": "Quels animaux sont Tina et Milo, les mascottes des Jeux d\u2019hiver 2026 ?", "a": ["Des hermines", "Des ours", "Des chamois", "Des marmottes"], "k": 0, "e": "Tina repr\xE9sente les Jeux olympiques et Milo les Jeux paralympiques.", "cat": 3 },
-      { "q": "Quel sport a fait ses d\xE9buts olympiques \xE0 Milan-Cortina en 2026 ?", "a": ["Le curling", "Le ski-alpinisme", "Le biathlon", "Le snowboard"], "k": 1, "e": "Le ski-alpinisme combine mont\xE9e et descente \xE0 ski.", "cat": 3 },
-      { "q": "Quelle ville a accueilli le 70\u1D49 concours Eurovision en mai 2026 ?", "a": ["Lisbonne", "Berlin", "Vienne", "Londres"], "k": 2, "e": "La capitale autrichienne a accueilli le concours \xE0 la Wiener Stadthalle.", "cat": 3 },
-      { "q": "Quelle ville hongroise a re\xE7u la finale masculine de la Ligue des champions 2026 ?", "a": ["Prague", "Budapest", "Varsovie", "Zagreb"], "k": 1, "e": "La finale a eu lieu \xE0 la Pusk\xE1s Ar\xE9na, \xE0 Budapest.", "cat": 3 },
-      { "q": "Quel trio a accueilli la Coupe du monde masculine de football 2026 ?", "a": ["Canada, \xC9tats-Unis, Mexique", "Br\xE9sil, Uruguay, Argentine", "Espagne, Portugal, Maroc", "Japon, Chine, Cor\xE9e du Sud"], "k": 0, "e": "La FIFA a r\xE9parti les rencontres entre seize villes h\xF4tes.", "cat": 3 },
-      { "q": "Combien de s\xE9lections \xE9taient en lice au Mondial masculin 2026 ?", "a": ["24", "32", "40", "48"], "k": 3, "e": "Le tournoi est pass\xE9 de 32 \xE0 48 \xE9quipes, pour 104 matchs.", "cat": 3 },
-      { "q": "De quelle ville est parti le Tour de France masculin en juillet 2026 ?", "a": ["Nice", "Bruxelles", "Barcelone", "Bordeaux"], "k": 2, "e": "La capitale catalane a lanc\xE9 le Tour avec un contre-la-montre par \xE9quipes.", "cat": 3 },
-      { "q": "Quel ph\xE9nom\xE8ne a plong\xE9 une partie de l\u2019Espagne dans l\u2019ombre le 12 ao\xFBt 2026 ?", "a": ["Une \xE9clipse totale de Soleil", "Une \xE9clipse de Lune", "Une aurore polaire", "Le passage de V\xE9nus"], "k": 0, "e": "La bande de totalit\xE9 a aussi travers\xE9 le Groenland et l\u2019Islande.", "cat": 3 },
-      { "q": "Quelle route am\xE9ricaine mythique a f\xEAt\xE9 ses 100 ans en 2026 ?", "a": ["La Route 1", "La Route 66", "La Route 51", "La Route 99"], "k": 1, "e": "Cr\xE9\xE9e en 1926, la Route 66 reliait Chicago \xE0 la Californie.", "cat": 3 },
-      { "q": "Dans quel pays se trouve Oulu, capitale europ\xE9enne de la culture 2026 ?", "a": ["En Gr\xE8ce", "En Irlande", "En Finlande", "En Croatie"], "k": 2, "e": "Oulu a partag\xE9 le titre avec Tren\u010D\xEDn, en Slovaquie.", "cat": 3 },
-      { "q": "Quelle profession f\xE9minine a eu son ann\xE9e internationale de l\u2019ONU en 2026 ?", "a": ["Les aviatrices", "Les agricultrices", "Les architectes", "Les musiciennes"], "k": 1, "e": "L\u2019ONU a mis en lumi\xE8re le r\xF4le des agricultrices dans l\u2019alimentation.", "cat": 3 },
-      { "q": "Quelle \xE9dition des Oscars s\u2019est tenue en mars 2026 ?", "a": ["La 88\u1D49", "La 90\u1D49", "La 98\u1D49", "La 100\u1D49"], "k": 2, "e": "La 98\u1D49 c\xE9r\xE9monie a r\xE9compens\xE9 les films de 2025.", "cat": 3 },
-      { "q": "Les pieuvres poss\xE8dent trois c\u0153urs.", "a": ["Vrai", "Faux"], "k": 0, "e": "Deux c\u0153urs envoient le sang vers les branchies, le troisi\xE8me vers le corps.", "cat": 4 },
-      { "q": "La Grande Muraille de Chine est visible \xE0 l\u2019\u0153il nu depuis la Lune.", "a": ["Vrai", "Faux"], "k": 1, "e": "C\u2019est une id\xE9e re\xE7ue. Elle n\u2019est pas discernable \xE0 l\u2019\u0153il nu depuis la Lune.", "cat": 4 },
-      { "q": "Les bananes sont des baies au sens botanique.", "a": ["Vrai", "Faux"], "k": 0, "e": "La banane est un fruit charnu issu d\u2019un seul ovaire.", "cat": 4 },
-      { "q": "Le mont Everest est la plus haute montagne du monde mesur\xE9e depuis le niveau de la mer.", "a": ["Vrai", "Faux"], "k": 0, "e": "Son altitude au-dessus du niveau de la mer est la plus \xE9lev\xE9e.", "cat": 4 },
-      { "q": "Les requins sont des mammif\xE8res.", "a": ["Vrai", "Faux"], "k": 1, "e": "Les requins sont des poissons cartilagineux.", "cat": 4 },
-      { "q": "Un \xE9clair peut \xEAtre plus chaud que la surface du Soleil.", "a": ["Vrai", "Faux"], "k": 0, "e": "Le canal d\u2019un \xE9clair peut atteindre une temp\xE9rature sup\xE9rieure \xE0 la surface solaire.", "cat": 4 },
-      { "q": "Le c\u0153ur humain poss\xE8de cinq cavit\xE9s.", "a": ["Vrai", "Faux"], "k": 1, "e": "Le c\u0153ur humain poss\xE8de quatre cavit\xE9s.", "cat": 4 },
-      { "q": "Un million s\u2019\xE9crit avec sept z\xE9ros.", "a": ["Vrai", "Faux"], "k": 1, "e": "Il faut six z\xE9ros pour \xE9crire 1 000 000.", "cat": 4 },
-      { "q": "Les autruches peuvent voler.", "a": ["Vrai", "Faux"], "k": 1, "e": "Les autruches sont des oiseaux coureurs incapables de voler.", "cat": 4 },
-      { "q": "Le corps humain adulte poss\xE8de g\xE9n\xE9ralement 206 os.", "a": ["Vrai", "Faux"], "k": 0, "e": "Plusieurs os fusionnent pendant la croissance. On en compte g\xE9n\xE9ralement 206 \xE0 l\u2019\xE2ge adulte.", "cat": 4 },
-      { "q": "Le mont Blanc se trouve dans les Pyr\xE9n\xE9es.", "a": ["Vrai", "Faux"], "k": 0, "e": "Le mont Blanc appartient au massif des Alpes.", "cat": 4 },
-      { "q": "Les dauphins sont des poissons.", "a": ["Vrai", "Faux"], "k": 1, "e": "Ce sont des mammif\xE8res marins.", "cat": 4 },
-      { "q": "La lumi\xE8re du Soleil met environ huit minutes \xE0 atteindre la Terre.", "a": ["Vrai", "Faux"], "k": 0, "e": "Elle met un peu plus de huit minutes.", "cat": 4 },
-      { "q": "Le Vatican est le plus petit \xC9tat souverain du monde en superficie.", "a": ["Vrai", "Faux"], "k": 0, "e": "Sa superficie est inf\xE9rieure \xE0 un demi-kilom\xE8tre carr\xE9.", "cat": 4 },
-      { "q": "La Joconde est une \u0153uvre de Michel-Ange.", "a": ["Vrai", "Faux"], "k": 1, "e": "C\u2019est L\xE9onard de Vinci qui a peint ce portrait.", "cat": 4 },
-      { "q": "Combien de cases compte un \xE9chiquier ?", "a": ["64", "72", "81", "100"], "k": 0, "e": "Huit lignes de huit cases donnent 64 cases.", "cat": 5 },
-      { "q": "Combien de touches poss\xE8de un piano moderne standard ?", "a": ["64", "76", "88", "96"], "k": 2, "e": "Le clavier compte 52 touches blanches et 36 noires.", "cat": 5 },
-      { "q": "Combien de kilom\xE8tres mesure un marathon officiel ?", "a": ["21,0975", "40", "42,195", "45"], "k": 2, "e": "La distance r\xE9glementaire est de 42 km et 195 m\xE8tres.", "cat": 5 },
-      { "q": "Avec son antenne install\xE9e en 2022, quelle hauteur atteint la tour Eiffel ?", "a": ["280 m", "300 m", "324 m", "330 m"], "k": 3, "e": "La nouvelle antenne a ajout\xE9 six m\xE8tres aux 324 m\xE8tres pr\xE9c\xE9dents.", "cat": 5 },
-      { "q": "Quelle est la distance moyenne entre la Terre et la Lune ?", "a": ["38 400 km", "384 400 km", "1,5 million de km", "150 millions de km"], "k": 1, "e": "La distance varie au fil de l\u2019orbite lunaire, autour de 384 400 km.", "cat": 5 },
-      { "q": "Combien de secondes y a-t-il dans une journ\xE9e de 24 heures ?", "a": ["3 600", "43 200", "86 400", "100 000"], "k": 2, "e": "24 heures \xD7 60 minutes \xD7 60 secondes donnent 86 400 secondes.", "cat": 5 },
-      { "q": "Combien de minutes dure une mi-temps r\xE9glementaire de football \xE0 onze senior, hors arr\xEAts de jeu ?", "a": ["35", "40", "45", "50"], "k": 2, "e": "Les deux p\xE9riodes totalisent 90 minutes.", "cat": 5 },
-      { "q": "Au volley-ball en salle, combien de joueurs par \xE9quipe sont sur le terrain ?", "a": ["5", "6", "7", "8"], "k": 1, "e": "Deux \xE9quipes de six joueurs se font face.", "cat": 5 },
-      { "q": "Combien de jours comptent quatre ann\xE9es cons\xE9cutives dont une bissextile ?", "a": ["1 440", "1 460", "1 461", "1 464"], "k": 2, "e": "Trois fois 365 jours, plus 366 jours.", "cat": 5 },
-      { "q": "Combien de centim\xE8tres mesure la diagonale d\u2019un t\xE9l\xE9viseur de 55 pouces, \xE0 1 cm pr\xE8s ?", "a": ["110", "125", "140", "155"], "k": 2, "e": "Un pouce mesure 2,54 cm. La diagonale fait 139,7 cm.", "cat": 5 },
-      { "q": "Combien de bouteilles de 75 cl faut-il pour remplir 30 verres de 15 cl ?", "a": ["4", "5", "6", "8"], "k": 2, "e": "Une bouteille remplit cinq verres. Il en faut donc six.", "cat": 5 },
-      { "q": "Combien de cartes contient un jeu de tarot fran\xE7ais complet, excuse comprise ?", "a": ["52", "54", "72", "78"], "k": 3, "e": "Il y a 56 cartes de couleur, 21 atouts et l\u2019excuse.", "cat": 5 },
-      { "q": "Combien de faces carr\xE9es compte un cube ?", "a": ["4", "6", "8", "12"], "k": 1, "e": "Un cube a six faces, huit sommets et douze ar\xEAtes.", "cat": 5 },
-      { "q": "Combien de minutes repr\xE9sentent 12 \xE9pisodes de 48 minutes ?", "a": ["480", "528", "576", "600"], "k": 2, "e": "Cela fait 576 minutes, soit 9 h 36 de s\xE9rie.", "cat": 5 },
-      { "q": "Avec 12 coups de minuit espac\xE9s d\u2019une seconde, combien de secondes s\xE9parent le premier du dernier ?", "a": ["10", "11", "12", "13"], "k": 1, "e": "Entre douze coups, il y a onze intervalles.", "cat": 5 },
-      { "q": "Quel tube de Queen \xE9voque la poussi\xE8re dans son titre anglais ?", "a": ["Another One Bites the Dust", "L\u2019Aventurier", "Dragostea Din Tei", "Blinding Lights"], "k": 0, "e": "Another One Bites the Dust \u2014 Queen", "cat": 6, "song": 0 },
-      { "q": "Quel titre de Michael Jackson porte un pr\xE9nom double et figure sur Thriller ?", "a": ["Billie Jean", "Smells Like Teen Spirit", "Waka Waka", "Flowers"], "k": 0, "e": "Billie Jean \u2014 Michael Jackson", "cat": 6, "song": 1 },
-      { "q": "Quel tube du groupe norv\xE9gien a-ha a un clip m\xEAlant dessins au crayon et prises de vues r\xE9elles ?", "a": ["Take On Me", "Wannabe", "Rolling in the Deep", "Espresso"], "k": 0, "e": "Take On Me \u2014 a-ha", "cat": 6, "song": 2 },
-      { "q": "Quel tube d\u2019Indochine \xE9voque les aventures de Bob Morane ?", "a": ["L\u2019Aventurier", "One More Time", "Papaoutai", "Ordinary"], "k": 0, "e": "L\u2019Aventurier \u2014 Indochine", "cat": 6, "song": 3 },
-      { "q": "Quel titre de Nirvana ouvre l\u2019album Nevermind ?", "a": ["Smells Like Teen Spirit", "Dragostea Din Tei", "Blinding Lights", "Another One Bites the Dust"], "k": 0, "e": "Smells Like Teen Spirit \u2014 Nirvana", "cat": 6, "song": 4 },
-      { "q": "Quel premier single a lanc\xE9 les Spice Girls en 1996 ?", "a": ["Wannabe", "Waka Waka", "Flowers", "Billie Jean"], "k": 0, "e": "Wannabe \u2014 Spice Girls", "cat": 6, "song": 5 },
-      { "q": "Quel tube du duo fran\xE7ais Daft Punk ouvre l\u2019album Discovery ?", "a": ["One More Time", "Rolling in the Deep", "Espresso", "Take On Me"], "k": 0, "e": "One More Time \u2014 Daft Punk", "cat": 6, "song": 6 },
-      { "q": "Quel tube en roumain du groupe moldave O-Zone a fait danser l\u2019Europe en 2004 ?", "a": ["Dragostea Din Tei", "Papaoutai", "Ordinary", "L\u2019Aventurier"], "k": 0, "e": "Dragostea Din Tei \u2014 O-Zone", "cat": 6, "song": 7 },
-      { "q": "Quelle chanson de Shakira \xE9tait l\u2019hymne officiel du Mondial 2010 en Afrique du Sud ?", "a": ["Waka Waka", "Blinding Lights", "Another One Bites the Dust", "Smells Like Teen Spirit"], "k": 0, "e": "Waka Waka \u2014 Shakira", "cat": 6, "song": 8 },
-      { "q": "Quelle chanson d\u2019Adele ouvre l\u2019album 21 ?", "a": ["Rolling in the Deep", "Flowers", "Billie Jean", "Wannabe"], "k": 0, "e": "Rolling in the Deep \u2014 Adele", "cat": 6, "song": 9 },
-      { "q": "Dans quel titre Stromae transforme-t-il une question sur un p\xE8re absent en un seul mot ?", "a": ["Papaoutai", "Espresso", "Take On Me", "One More Time"], "k": 0, "e": "Papaoutai \u2014 Stromae", "cat": 6, "song": 10 },
-      { "q": "Quel tube de The Weeknd \xE9voque des lumi\xE8res aveuglantes dans son titre ?", "a": ["Blinding Lights", "Ordinary", "L\u2019Aventurier", "Dragostea Din Tei"], "k": 0, "e": "Blinding Lights \u2014 The Weeknd", "cat": 6, "song": 11 },
-      { "q": "Quel tube de Miley Cyrus sorti en 2023 signifie \xAB fleurs \xBB en anglais ?", "a": ["Flowers", "Another One Bites the Dust", "Smells Like Teen Spirit", "Waka Waka"], "k": 0, "e": "Flowers \u2014 Miley Cyrus", "cat": 6, "song": 12 },
-      { "q": "Quel tube de Sabrina Carpenter porte le nom d\u2019un caf\xE9 serr\xE9 ?", "a": ["Espresso", "Billie Jean", "Wannabe", "Rolling in the Deep"], "k": 0, "e": "Espresso \u2014 Sabrina Carpenter", "cat": 6, "song": 13 },
-      { "q": "Quel tube d\u2019Alex Warren sorti en 2025 porte un titre qui signifie \xAB ordinaire \xBB ?", "a": ["Ordinary", "Take On Me", "One More Time", "Papaoutai"], "k": 0, "e": "Ordinary \u2014 Alex Warren", "cat": 6, "song": 14 }
+      { "q": "Quel fleuve traverse Londres ?", "a": ["La Tamise", "Le Rhin", "La Seine", "Le Danube"], "k": 0, "e": "Le Tower Bridge enjambe la Tamise.", "cat": 0 },
+      { "q": "Quel pays a pour drapeau un disque rouge sur fond blanc ?", "a": ["La Chine", "Le Japon", "Le Bangladesh", "La Cor\xE9e du Sud"], "k": 1, "e": "Le disque repr\xE9sente le soleil.", "cat": 0 },
+      { "q": "Quel fromage se cache au c\u0153ur d\u2019une tartiflette savoyarde traditionnelle ?", "a": ["Le maroilles", "Le cantal", "Le reblochon", "Le brie"], "k": 2, "e": "On fait fondre le reblochon sur les pommes de terre.", "cat": 0 },
+      { "q": "Qui a \xE9crit Le Petit Prince ?", "a": ["Victor Hugo", "Antoine de Saint-Exup\xE9ry", "Jules Verne", "Marcel Pagnol"], "k": 1, "e": "L\u2019aviateur a aussi peint les aquarelles du livre.", "cat": 0 },
+      { "q": "Dans quel pays se trouve la cit\xE9 de P\xE9tra ?", "a": ["Le Maroc", "L\u2019\xC9gypte", "La Jordanie", "La Turquie"], "k": 2, "e": "Ses c\xE9l\xE8bres fa\xE7ades sont taill\xE9es dans le gr\xE8s rose.", "cat": 0 },
+      { "q": "Quel instrument utilise une coulisse pour passer d\u2019une note \xE0 l\u2019autre dans un big band ?", "a": ["Le hautbois", "Le trombone", "La clarinette", "Le saxophone"], "k": 1, "e": "La coulisse modifie la longueur du tube et donc la hauteur du son.", "cat": 0 },
+      { "q": "Quelle ville fran\xE7aise est surnomm\xE9e la Ville rose ?", "a": ["Lille", "Dijon", "Toulouse", "Nice"], "k": 2, "e": "Ses briques de terre cuite donnent leur couleur aux fa\xE7ades.", "cat": 0 },
+      { "q": "Sur quel continent coule le M\xE9kong ?", "a": ["L\u2019Asie", "L\u2019Am\xE9rique du Sud", "L\u2019Europe", "L\u2019Afrique"], "k": 0, "e": "Son delta se trouve au sud du Vietnam.", "cat": 0 },
+      { "q": "\xC0 quelle d\xE9esse grecque associe-t-on la chouette et la sagesse ?", "a": ["Art\xE9mis", "Ath\xE9na", "Aphrodite", "H\xE9ra"], "k": 1, "e": "La chouette figurait m\xEAme sur les monnaies d\u2019Ath\xE8nes.", "cat": 0 },
+      { "q": "Quelle \xE9pice provient des stigmates d\u2019une fleur de crocus ?", "a": ["Le paprika", "Le cumin", "Le safran", "Le curcuma"], "k": 2, "e": "Chaque fleur ne donne que trois pr\xE9cieux filaments rouges.", "cat": 0 },
+      { "q": "Qui a sculpt\xE9 Le Penseur ?", "a": ["Claude Monet", "Auguste Rodin", "Auguste Renoir", "Gustave Courbet"], "k": 1, "e": "Rodin l\u2019avait d\u2019abord imagin\xE9 pour La Porte de l\u2019Enfer.", "cat": 0 },
+      { "q": "Quelle langue parle-t-on principalement \xE0 Vienne en Autriche ?", "a": ["Le danois", "Le hongrois", "L\u2019allemand", "Le n\xE9erlandais"], "k": 2, "e": "On y parle une vari\xE9t\xE9 autrichienne de l\u2019allemand.", "cat": 0 },
+      { "q": "Quel gaz, plus l\xE9ger que l\u2019air et ininflammable, fait flotter les ballons de f\xEAte ?", "a": ["L\u2019oxyg\xE8ne", "L\u2019h\xE9lium", "Le n\xE9on", "L\u2019argon"], "k": 1, "e": "Les ballons gonfl\xE9s \xE0 l\u2019h\xE9lium montent car ils sont plus l\xE9gers que l\u2019air d\xE9plac\xE9.", "cat": 0 },
+      { "q": "Dans quel sport dispute-t-on la Coupe Davis ?", "a": ["Le rugby", "Le golf", "Le badminton", "Le tennis"], "k": 3, "e": "La Coupe Davis oppose des \xE9quipes nationales masculines de tennis.", "cat": 0 },
+      { "q": "Quelle \xEEle est s\xE9par\xE9e du sud de l\u2019Inde par le d\xE9troit de Palk ?", "a": ["Madagascar", "Bali", "Chypre", "Le Sri Lanka"], "k": 3, "e": "Le Sri Lanka portait autrefois le nom de Ceylan.", "cat": 0 },
+      { "q": "Dans Intouchables, qui joue Driss aux c\xF4t\xE9s de Fran\xE7ois Cluzet ?", "a": ["Omar Sy", "\xC9ric Judor", "Kad Merad", "Jamel Debbouze"], "k": 0, "e": "Omar Sy a d\xE9croch\xE9 le C\xE9sar du meilleur acteur pour ce r\xF4le.", "cat": 1 },
+      { "q": "Dans Retour vers le futur, quelle voiture Doc transforme-t-il en machine \xE0 voyager dans le temps ?", "a": ["Une DeLorean", "Une Ferrari", "Une Mustang", "Une Corvette"], "k": 0, "e": "Ses deux portes s\u2019ouvrent vers le haut.", "cat": 1 },
+      { "q": "O\xF9 habite la famille Madrigal dans Encanto ?", "a": ["Au Mexique", "Au P\xE9rou", "En Colombie", "En Espagne"], "k": 2, "e": "Mirabel vit dans une maison magique au c\u0153ur des montagnes colombiennes.", "cat": 1 },
+      { "q": "Quel m\xE9tier exerce Walter White au d\xE9but de Breaking Bad, au lyc\xE9e ?", "a": ["Prof de maths", "Proviseur", "Prof de chimie", "Prof de sport"], "k": 2, "e": "Ses connaissances en chimie vont prendre un tournant criminel.", "cat": 1 },
+      { "q": "Que livre Daniel au d\xE9but du premier Taxi avant de conduire son taxi ?", "a": ["Des pizzas", "Des journaux", "Des colis", "Des fleurs"], "k": 0, "e": "Il troque son scooter de livraison contre une Peugeot 406.", "cat": 1 },
+      { "q": "Dans quelle s\xE9rie fran\xE7aise retrouve-t-on Karadoc et Perceval ?", "a": ["Cam\xE9ra Caf\xE9", "Bref", "Kaamelott", "Sc\xE8nes de m\xE9nages"], "k": 2, "e": "Alexandre Astier revisite les aventures des chevaliers de la Table ronde.", "cat": 1 },
+      { "q": "Quel est le pr\xE9nom du rat qui r\xEAve de devenir chef dans Ratatouille ?", "a": ["\xC9mile", "Alfredo", "R\xE9my", "Gaston"], "k": 2, "e": "\xC9mile est son fr\xE8re et Linguini son alli\xE9 en cuisine.", "cat": 1 },
+      { "q": "Quelle pilule N\xE9o avale-t-il pour d\xE9couvrir la v\xE9rit\xE9 dans Matrix ?", "a": ["La rouge", "La verte", "La jaune", "La bleue"], "k": 0, "e": "La bleue lui aurait permis de reprendre sa vie habituelle.", "cat": 1 },
+      { "q": "Dans La Casa de Papel, de quel peintre les masques reprennent-ils les traits ?", "a": ["Pablo Picasso", "Claude Monet", "Salvador Dal\xED", "Andy Warhol"], "k": 2, "e": "La moustache relev\xE9e est un indice de taille.", "cat": 1 },
+      { "q": "Dans Le Roi Lion, quel animal est Pumbaa ?", "a": ["Un tapir", "Un sanglier europ\xE9en", "Un phacoch\xE8re", "Un suricate"], "k": 2, "e": "Son meilleur ami Timon est un suricate.", "cat": 1 },
+      { "q": "Dans quelle ville se d\xE9roule principalement la s\xE9rie Plus belle la vie ?", "a": ["S\xE8te", "Marseille", "Montpellier", "Cannes"], "k": 1, "e": "Le quartier fictif du Mistral se trouve \xE0 Marseille.", "cat": 1 },
+      { "q": "Quel est le nom de famille de la jeune Mercredi, jou\xE9e par Jenna Ortega ?", "a": ["Byers", "Addams", "Bates", "Spellman"], "k": 1, "e": "Ses parents s\u2019appellent Morticia et Gomez.", "cat": 1 },
+      { "q": "Dans Ast\xE9rix et Ob\xE9lix, Mission Cl\xE9op\xE2tre, qui incarne l\u2019architecte Num\xE9robis ?", "a": ["\xC9douard Baer", "G\xE9rard Darmon", "Alain Chabat", "Jamel Debbouze"], "k": 3, "e": "Alain Chabat r\xE9alise le film et joue C\xE9sar.", "cat": 1 },
+      { "q": "Quel objet tient compagnie \xE0 Tom Hanks dans Seul au monde ?", "a": ["Un ballon de volley", "Un ballon de rugby", "Un ballon de basket", "Un ballon de foot"], "k": 0, "e": "Le naufrag\xE9 baptise son compagnon Wilson.", "cat": 1 },
+      { "q": "Quel film de Michel Hazanavicius a valu un Oscar \xE0 Jean Dujardin ?", "a": ["The Artist", "La Classe am\xE9ricaine", "Le Redoutable", "OSS 117, Le Caire nid d\u2019espions"], "k": 0, "e": "Il y joue George Valentin, une star du cin\xE9ma muet.", "cat": 1 },
+      { "q": "Un chauffeur marche \xE0 contresens dans une rue \xE0 sens unique. Que conduit-il \xE0 cet instant ?", "a": ["Un taxi", "Un v\xE9lo", "Un bus", "Rien"], "k": 3, "e": "Il est \xE0 pied. Chauffeur, c\u2019est son m\xE9tier !", "cat": 2 },
+      { "q": "Dans quel mot de cinq lettres en enl\xE8ve-t-on deux pour obtenir \xAB dix \xBB ?", "a": ["Deux", "Douze", "Disque", "Radix"], "k": 3, "e": "En retirant R et A de RADIX, il reste DIX.", "cat": 2 },
+      { "q": "Tu as trois pommes. Tu en donnes deux \xE0 L\xE9a, qui t\u2019en rend une. Combien en as-tu ?", "a": ["0", "2", "1", "3"], "k": 1, "e": "Tu en gardes une et tu r\xE9cup\xE8res celle de L\xE9a.", "cat": 2 },
+      { "q": "Quel animal a des empreintes digitales \xE9tonnamment proches des n\xF4tres ?", "a": ["Le koala", "Le lama", "La taupe", "Le h\xE9risson"], "k": 0, "e": "Ses doigts pr\xE9sentent eux aussi de fines cr\xEAtes en boucles.", "cat": 2 },
+      { "q": "Un escargot grimpe de 3 m le jour et glisse de 2 m la nuit. Quand atteint-il le haut d\u2019un mur de 5 m ?", "a": ["Le 4\u1D49 jour", "Le 3\u1D49 jour", "Le 5\u1D49 jour", "Le 2\u1D49 jour"], "k": 1, "e": "Il d\xE9marre le troisi\xE8me jour \xE0 2 m et atteint le sommet avant la nuit.", "cat": 2 },
+      { "q": "Qu\u2019est-ce qui a des villes sans maisons, des for\xEAts sans arbres et des mers sans eau ?", "a": ["Un sablier", "Une boussole", "Un t\xE9lescope", "Une carte g\xE9ographique"], "k": 3, "e": "Tout y est repr\xE9sent\xE9 \xE0 plat.", "cat": 2 },
+      { "q": "Dans une pi\xE8ce sombre, tu as une bougie, une lampe \xE0 p\xE9trole et une allumette. Qu\u2019allumes-tu en premier ?", "a": ["La lampe", "La bougie", "Les trois ensemble", "L\u2019allumette"], "k": 3, "e": "Il te faut d\u2019abord une flamme.", "cat": 2 },
+      { "q": "Si hier \xE9tait le lendemain de lundi, quel jour sera demain ?", "a": ["Jeudi", "Mercredi", "Vendredi", "Mardi"], "k": 0, "e": "Hier \xE9tait mardi, donc aujourd\u2019hui c\u2019est mercredi.", "cat": 2 },
+      { "q": "Je suis dans la minute une fois, dans le moment deux fois et jamais dans le jour. Qui suis-je ?", "a": ["La lettre N", "La lettre T", "La lettre M", "La lettre E"], "k": 2, "e": "On compte les M dans les trois mots.", "cat": 2 },
+      { "q": "Je grandis \xE0 chaque pellet\xE9e de terre qu\u2019on m\u2019enl\xE8ve. Qui suis-je ?", "a": ["Un trou", "Un tas de sable", "Une montagne", "Une dune"], "k": 0, "e": "Plus on creuse, plus le trou est grand.", "cat": 2 },
+      { "q": "Quel objet poss\xE8de de nombreuses dents et ne prend jamais rendez-vous chez le dentiste ?", "a": ["Un oreiller", "Un peigne", "Un chapeau", "Un parapluie"], "k": 1, "e": "Ses dents servent \xE0 d\xE9m\xEAler les cheveux.", "cat": 2 },
+      { "q": "Une horloge sonne six coups en cinq secondes \xE0 intervalles r\xE9guliers. Combien pour douze coups ?", "a": ["15 secondes", "11 secondes", "10 secondes", "12 secondes"], "k": 1, "e": "Six coups font cinq intervalles. Douze coups en font onze.", "cat": 2 },
+      { "q": "Un berger a 17 moutons. Tous sauf 9 s\u2019\xE9chappent. Combien restent dans l\u2019enclos ?", "a": ["0", "8", "17", "9"], "k": 3, "e": "Les neuf exceptions sont justement ceux qui restent.", "cat": 2 },
+      { "q": "Deux pi\xE8ces font 30 centimes. L\u2019une n\u2019est pas une pi\xE8ce de 10 centimes. Laquelle est-ce ?", "a": ["2 centimes", "5 centimes", "20 centimes", "1 centime"], "k": 2, "e": "L\u2019autre pi\xE8ce, elle, vaut bien 10 centimes.", "cat": 2 },
+      { "q": "Quel mot se lit de la m\xEAme fa\xE7on dans les deux sens ?", "a": ["Ressasser", "Retenter", "Rassurer", "Ressortir"], "k": 0, "e": "R-E-S-S-A-S-S-E-R est un palindrome.", "cat": 2 },
+      { "q": "Quel film a remport\xE9 l\u2019Oscar du meilleur film d\u2019animation en 2026 ?", "a": ["Zootopie 2", "KPop Demon Hunters", "Elio", "Arco"], "k": 1, "e": "Les chanteuses du groupe HUNTR/X combattent aussi les d\xE9mons.", "cat": 3 },
+      { "q": "Quel pays DARA repr\xE9sentait-elle en gagnant l\u2019Eurovision 2026 avec \xAB Bangaranga \xBB ?", "a": ["La Su\xE8de", "La Bulgarie", "La Gr\xE8ce", "La Croatie"], "k": 1, "e": "DARA a offert sa premi\xE8re victoire \xE0 la Bulgarie.", "cat": 3 },
+      { "q": "Quel astre les quatre astronautes d\u2019Artemis II ont-ils contourn\xE9 en 2026 ?", "a": ["V\xE9nus", "La Lune", "Jupiter", "Mars"], "k": 1, "e": "La capsule Orion a survol\xE9 la face cach\xE9e avant de rentrer sur Terre.", "cat": 3 },
+      { "q": "Qui a remport\xE9 la finale du Mondial masculin de football 2026 ?", "a": ["Le Portugal", "L\u2019Argentine", "L\u2019Espagne", "La France"], "k": 2, "e": "L\u2019Espagne a battu l\u2019Argentine un but \xE0 z\xE9ro.", "cat": 3 },
+      { "q": "Quel club anglais a pouss\xE9 le PSG aux tirs au but en finale de Ligue des champions 2026 ?", "a": ["Arsenal", "Manchester City", "Liverpool", "Chelsea"], "k": 0, "e": "Apr\xE8s un nul 1 \xE0 1, Paris a gagn\xE9 la s\xE9ance 4 \xE0 3.", "cat": 3 },
+      { "q": "Quel cycliste a d\xE9croch\xE9 son cinqui\xE8me Tour de France en 2026 ?", "a": ["Remco Evenepoel", "Jonas Vingegaard", "Primo\u017E Rogli\u010D", "Tadej Poga\u010Dar"], "k": 3, "e": "Le Slov\xE8ne avait d\xE9j\xE0 gagn\xE9 en 2020, 2021, 2024 et 2025.", "cat": 3 },
+      { "q": "Qui a remport\xE9 son premier titre du Grand Chelem en simple messieurs \xE0 Roland-Garros en 2026 ?", "a": ["Alexander Zverev", "Jannik Sinner", "Carlos Alcaraz", "Flavio Cobolli"], "k": 0, "e": "Il a battu Flavio Cobolli en cinq sets sur le court Philippe-Chatrier.", "cat": 3 },
+      { "q": "Dans quelle ville les JO d\u2019hiver 2026 ont-ils pris fin dans des ar\xE8nes romaines ?", "a": ["Venise", "Naples", "V\xE9rone", "Turin"], "k": 2, "e": "Les ar\xE8nes de V\xE9rone ont accueilli la c\xE9r\xE9monie de cl\xF4ture.", "cat": 3 },
+      { "q": "Qui l\u2019ONU a-t-elle mis \xE0 l\u2019honneur en 2026 pour son engagement dans le d\xE9veloppement durable ?", "a": ["Les pilotes", "Les volontaires", "Les diplomates", "Les architectes"], "k": 1, "e": "L\u2019ONU a consacr\xE9 une ann\xE9e internationale au volontariat.", "cat": 3 },
+      { "q": "Quel anniversaire de leur d\xE9claration d\u2019ind\xE9pendance les \xC9tats-Unis ont-ils c\xE9l\xE9br\xE9 le 4 juillet 2026 ?", "a": ["Le 300\u1D49", "Le 250\u1D49", "Le 225\u1D49", "Le 200\u1D49"], "k": 1, "e": "La d\xE9claration remonte au 4 juillet 1776.", "cat": 3 },
+      { "q": "Barcelone a c\xE9l\xE9br\xE9 en 2026 le centenaire de la mort de quel architecte de la Sagrada Fam\xEDlia ?", "a": ["Antoni Gaud\xED", "Oscar Niemeyer", "Gustave Eiffel", "Le Corbusier"], "k": 0, "e": "Gaud\xED est mort \xE0 Barcelone en juin 1926.", "cat": 3 },
+      { "q": "Quelle ville africaine a accueilli les Jeux olympiques de la jeunesse en 2026 ?", "a": ["Rabat", "Nairobi", "Le Cap", "Dakar"], "k": 3, "e": "Le S\xE9n\xE9gal a accueilli le premier \xE9v\xE9nement sportif olympique en Afrique.", "cat": 3 },
+      { "q": "Dans quel pays se sont disput\xE9s les Mondiaux d\u2019athl\xE9tisme en salle \xE0 Toru\u0144 en mars 2026 ?", "a": ["La Hongrie", "La Finlande", "La Pologne", "La Roumanie"], "k": 2, "e": "Toru\u0144 est une ville polonaise situ\xE9e sur la Vistule.", "cat": 3 },
+      { "q": "Qui a remport\xE9 le Grammy de l\u2019album de l\u2019ann\xE9e en 2026 avec DeB\xCD TiRAR M\xE1S FOToS ?", "a": ["Bad Bunny", "Lady Gaga", "Sabrina Carpenter", "Kendrick Lamar"], "k": 0, "e": "Le musicien portoricain a remport\xE9 le prix de l\u2019album de l\u2019ann\xE9e.", "cat": 3 },
+      { "q": "Dans quel film Jessie Buckley a-t-elle jou\xE9 le r\xF4le qui lui a valu l\u2019Oscar de la meilleure actrice en 2026 ?", "a": ["Frankenstein", "Hamnet", "Bugonia", "Marty Supreme"], "k": 1, "e": "Elle y incarne Agnes, la femme de William Shakespeare.", "cat": 3 },
+      { "q": "La baleine bleue est un poisson.", "a": ["Vrai", "Faux"], "k": 1, "e": "C\u2019est un mammif\xE8re qui respire de l\u2019air gr\xE2ce \xE0 ses poumons.", "cat": 4 },
+      { "q": "Un carr\xE9 est aussi un rectangle.", "a": ["Vrai", "Faux"], "k": 0, "e": "Il a quatre angles droits, avec en prime quatre c\xF4t\xE9s \xE9gaux.", "cat": 4 },
+      { "q": "Le son peut se propager dans le vide absolu.", "a": ["Vrai", "Faux"], "k": 1, "e": "Il a besoin de mati\xE8re pour transmettre ses vibrations.", "cat": 4 },
+      { "q": "Le drapeau europ\xE9en comporte douze \xE9toiles, quel que soit le nombre de pays membres.", "a": ["Vrai", "Faux"], "k": 0, "e": "Les douze \xE9toiles symbolisent notamment l\u2019unit\xE9.", "cat": 4 },
+      { "q": "Un manchot a des genoux.", "a": ["Vrai", "Faux"], "k": 0, "e": "Le haut de ses pattes se cache sous son plumage.", "cat": 4 },
+      { "q": "Le verre ordinaire est attir\xE9 par un aimant de r\xE9frig\xE9rateur comme le fer.", "a": ["Vrai", "Faux"], "k": 1, "e": "Le verre ne pr\xE9sente pas le magn\xE9tisme du fer.", "cat": 4 },
+      { "q": "Le Nil se jette dans l\u2019oc\xE9an Atlantique.", "a": ["Vrai", "Faux"], "k": 1, "e": "Il forme un delta sur la c\xF4te m\xE9diterran\xE9enne de l\u2019\xC9gypte.", "cat": 4 },
+      { "q": "\xC0 la p\xE9tanque, le petit but peut s\u2019appeler le cochonnet.", "a": ["Vrai", "Faux"], "k": 0, "e": "C\u2019est la cible dont on essaie de rapprocher ses boules.", "cat": 4 },
+      { "q": "La tomate est un fruit au sens botanique.", "a": ["Vrai", "Faux"], "k": 0, "e": "Elle se d\xE9veloppe \xE0 partir de la fleur et contient des graines.", "cat": 4 },
+      { "q": "Les chauves-souris sont toutes aveugles.", "a": ["Vrai", "Faux"], "k": 1, "e": "Elles voient et beaucoup utilisent aussi l\u2019\xE9cholocalisation.", "cat": 4 },
+      { "q": "Le Pont Neuf est le plus ancien pont de Paris encore debout sur la Seine.", "a": ["Vrai", "Faux"], "k": 0, "e": "Son nom date du temps o\xF9 il \xE9tait une nouveaut\xE9.", "cat": 4 },
+      { "q": "Le Groenland se trouve enti\xE8rement au sud de l\u2019\xE9quateur.", "a": ["Vrai", "Faux"], "k": 1, "e": "Cette immense \xEEle s\u2019\xE9tend jusque dans l\u2019Arctique.", "cat": 4 },
+      { "q": "Dans \xAB Les Mis\xE9rables \xBB, Cosette est la fille de Fantine.", "a": ["Vrai", "Faux"], "k": 0, "e": "Jean Valjean promet \xE0 Fantine de prendre soin de sa fille.", "cat": 4 },
+      { "q": "Un triangle peut avoir deux angles droits sur une feuille plane.", "a": ["Vrai", "Faux"], "k": 1, "e": "Deux angles droits utilisent d\xE9j\xE0 les 180 degr\xE9s du triangle.", "cat": 4 },
+      { "q": "Le z\xE9ro est un nombre pair.", "a": ["Vrai", "Faux"], "k": 0, "e": "Il se divise par deux sans reste.", "cat": 4 },
+      { "q": "Combien de grains de raisin faut-il pour en servir une douzaine \xE0 chacun des 14 invit\xE9s ?", "a": ["168", "144", "182", "156"], "k": 0, "e": "Douze fois quatorze donnent 168 grains.", "cat": 5 },
+      { "q": "Quelle distance parcourt un nageur en une longueur de piscine olympique en grand bassin ?", "a": ["100 m", "75 m", "50 m", "25 m"], "k": 2, "e": "Un aller-retour repr\xE9sente 100 m\xE8tres.", "cat": 5 },
+      { "q": "Combien de chiffres faut-il \xE9crire pour num\xE9roter 20 pages de 1 \xE0 20 ?", "a": ["30", "29", "31", "32"], "k": 2, "e": "Neuf chiffres seuls et onze nombres \xE0 deux chiffres font 31 chiffres.", "cat": 5 },
+      { "q": "Quel est le poids d\u2019une pi\xE8ce courante de 2 euros ?", "a": ["12,5 g", "8,5 g", "16,5 g", "4,5 g"], "k": 1, "e": "Dix pi\xE8ces de 2 euros p\xE8sent donc 85 grammes.", "cat": 5 },
+      { "q": "Combien de kilom\xE8tres mesure environ le tour de la Terre \xE0 l\u2019\xE9quateur ?", "a": ["20 000 km", "100 000 km", "40 000 km", "60 000 km"], "k": 2, "e": "Sa circonf\xE9rence \xE9quatoriale d\xE9passe l\xE9g\xE8rement 40 000 kilom\xE8tres.", "cat": 5 },
+      { "q": "Combien de cases compte une grille de sudoku classique de 9 lignes sur 9 colonnes ?", "a": ["72", "81", "90", "99"], "k": 1, "e": "Les neuf blocs de neuf cases contiennent 81 cases en tout.", "cat": 5 },
+      { "q": "Quelle est la hauteur approximative de la statue de la Libert\xE9 \xE0 New York, du sol \xE0 la torche, socle compris ?", "a": ["93 m", "128 m", "176 m", "46 m"], "k": 0, "e": "La statue seule mesure environ 46 m\xE8tres. Avec son pi\xE9destal et sa base, elle atteint environ 93 m\xE8tres.", "cat": 5 },
+      { "q": "Combien de dents compte une dentition adulte compl\xE8te avec les quatre dents de sagesse ?", "a": ["28", "36", "32", "24"], "k": 2, "e": "On compte seize dents en haut et seize en bas.", "cat": 5 },
+      { "q": "Combien de fois \xE9crit-on le chiffre 9 en num\xE9rotant les pages de 1 \xE0 100 ?", "a": ["19", "10", "20", "21"], "k": 2, "e": "Dix fois dans les unit\xE9s et dix fois dans les dizaines, dont deux 9 pour 99.", "cat": 5 },
+      { "q": "Combien de litres contient un bac de 50 cm sur 40 cm rempli d\u2019eau sur 30 cm de hauteur int\xE9rieure ?", "a": ["600 L", "6 L", "30 L", "60 L"], "k": 3, "e": "Le volume est de 60 000 centim\xE8tres cubes, soit 60 litres.", "cat": 5 },
+      { "q": "Combien de minutes dure un trajet de 180 km \xE0 90 km/h de moyenne ?", "a": ["120", "90", "150", "180"], "k": 0, "e": "\xC0 cette moyenne, le trajet dure deux heures.", "cat": 5 },
+      { "q": "\xC0 combien de kilom\xE8tres par seconde la lumi\xE8re voyage-t-elle environ dans le vide ?", "a": ["3 000", "30 000", "3 000 000", "300 000"], "k": 3, "e": "La valeur arrondie au kilom\xE8tre par seconde est de 299 792.", "cat": 5 },
+      { "q": "Combien de marches monte-t-on en gravissant 8 \xE9tages de 17 marches chacun ?", "a": ["144", "126", "152", "136"], "k": 3, "e": "Huit fois dix-sept donnent 136.", "cat": 5 },
+      { "q": "\xC0 quoi correspond environ un mile terrestre en kilom\xE8tres ?", "a": ["2,24 km", "1,61 km", "1,85 km", "1,18 km"], "k": 1, "e": "Le mile terrestre vaut exactement 1 609,344 m\xE8tres.", "cat": 5 },
+      { "q": "Combien de poign\xE9es de main \xE9change un groupe de 10 amis si chacun serre une fois la main de chaque autre ?", "a": ["55", "100", "90", "45"], "k": 3, "e": "Dix personnes saluent neuf amis, puis on divise par deux pour \xE9viter les doublons.", "cat": 5 },
+      { "q": "Qui interpr\xE8te \xAB Nuit de folie \xBB ?", "a": ["Gold", "Cookie Dingler", "Images", "D\xE9but de soir\xE9e"], "k": 3, "e": "D\xE9but de soir\xE9e \u2014 Nuit de folie", "cat": 6, "song": 0 },
+      { "q": "Qui interpr\xE8te \xAB Billie Jean \xBB ?", "a": ["Michael Jackson", "Prince", "Stevie Wonder", "Lionel Richie"], "k": 0, "e": "Michael Jackson \u2014 Billie Jean", "cat": 6, "song": 1 },
+      { "q": "Qui interpr\xE8te \xAB Les Lacs du Connemara \xBB ?", "a": ["Michel Sardou", "Michel Delpech", "Michel Berger", "Jacques Dutronc"], "k": 0, "e": "Michel Sardou \u2014 Les Lacs du Connemara", "cat": 6, "song": 2 },
+      { "q": "Qui interpr\xE8te \xAB On va s\u2019aimer \xBB ?", "a": ["Fran\xE7ois Feldman", "Julien Clerc", "Gilbert Montagn\xE9", "Patrick Juvet"], "k": 2, "e": "Gilbert Montagn\xE9 \u2014 On va s\u2019aimer", "cat": 6, "song": 3 },
+      { "q": "Qui interpr\xE8te \xAB Never Gonna Give You Up \xBB ?", "a": ["Phil Collins", "George Michael", "David Bowie", "Rick Astley"], "k": 3, "e": "Rick Astley \u2014 Never Gonna Give You Up", "cat": 6, "song": 4 },
+      { "q": "Qui interpr\xE8te \xAB Mald\xF2n \xBB ?", "a": ["Les Rita Mitsouko", "Zouk Machine", "Chagrin d\u2019amour", "Kassav\u2019"], "k": 1, "e": "Zouk Machine \u2014 Mald\xF2n", "cat": 6, "song": 5 },
+      { "q": "Qui interpr\xE8te \xAB Macumba \xBB ?", "a": ["Jean-Pierre Mader", "Marc Lavoine", "Philippe Lavil", "Sacha Distel"], "k": 0, "e": "Jean-Pierre Mader \u2014 Macumba", "cat": 6, "song": 6 },
+      { "q": "Qui interpr\xE8te \xAB Another One Bites the Dust \xBB ?", "a": ["Queen", "Dire Straits", "The Police", "AC/DC"], "k": 0, "e": "Queen \u2014 Another One Bites the Dust", "cat": 6, "song": 7 },
+      { "q": "Qui interpr\xE8te \xAB Mistral gagnant \xBB ?", "a": ["Jacques Higelin", "Renaud", "Francis Cabrel", "Alain Souchon"], "k": 1, "e": "Renaud \u2014 Mistral gagnant", "cat": 6, "song": 8 },
+      { "q": "Qui interpr\xE8te \xAB Alors regarde \xBB ?", "a": ["Patrick Bruel", "Pascal Obispo", "Jean-Jacques Goldman", "Florent Pagny"], "k": 0, "e": "Patrick Bruel \u2014 Alors regarde", "cat": 6, "song": 9 },
+      { "q": "Qui interpr\xE8te \xAB Englishman in New York \xBB ?", "a": ["Peter Gabriel", "Sting", "Bryan Adams", "Billy Joel"], "k": 1, "e": "Sting \u2014 Englishman in New York", "cat": 6, "song": 10 },
+      { "q": "Qui interpr\xE8te \xAB Voyage, voyage \xBB ?", "a": ["Jeanne Mas", "Desireless", "Elsa", "Lio"], "k": 1, "e": "Desireless \u2014 Voyage, voyage", "cat": 6, "song": 11 },
+      { "q": "Qui interpr\xE8te \xAB Big Bisou \xBB ?", "a": ["Pierre Perret", "Carlos", "Patrick S\xE9bastien", "B\xE9zu"], "k": 1, "e": "Carlos \u2014 Big Bisou", "cat": 6, "song": 12 },
+      { "q": "Qui interpr\xE8te \xAB Besoin de rien, envie de toi \xBB ?", "a": ["Peter et Sloane", "Stone et Charden", "Chagrin d\u2019amour", "Marc et Sophie"], "k": 0, "e": "Peter et Sloane \u2014 Besoin de rien, envie de toi", "cat": 6, "song": 13 },
+      { "q": "Qui interpr\xE8te \xAB I\u2019m Still Standing \xBB ?", "a": ["Elton John", "Billy Idol", "Paul McCartney", "Rod Stewart"], "k": 0, "e": "Elton John \u2014 I\u2019m Still Standing", "cat": 6, "song": 14 }
     ];
   }
 });
@@ -4222,7 +4018,7 @@ function prepare(s) {
   });
   const pools = s.order.map((i) => {
     check(Number.isInteger(i) && i >= 0 && i < 7);
-    const items = i === 6 && s.hits ? [...hits] : bank.filter((x) => x.cat === i);
+    const items = bank.filter((x) => x.cat === i);
     return s.mix ? shuffle(items) : items;
   });
   let count = s.count;
@@ -4233,7 +4029,7 @@ function prepare(s) {
   return out.map((item) => {
     const ids = item.a.map((_, i) => i);
     if (ids.length === 4) shuffle(ids);
-    return { ...item, a: ids.map((i) => item.a[i]), k: ids.indexOf(item.k), audio: item.song !== void 0 && s.audio?.includes(item.song) };
+    return { ...item, a: ids.map((i) => item.a[i]), k: ids.indexOf(item.k), audio: s.edition === 2 && item.song !== void 0 && s.audio?.includes(item.song) };
   });
 }
 function points(ms, limit) {
@@ -4355,7 +4151,7 @@ function view(g, u, online) {
   const state = { phase, rev, start, end, duration, round, i, total: g.deck?.length, teams, me: t?.id, pick: g.answers?.[t?.id]?.pick };
   if (phase === "play" || phase === "reveal") {
     const { q, a, k, e, cat, audio, song } = g.deck[i];
-    state.item = { cat, q: audio && phase === "play" ? "Quel titre entendez-vous ?" : q, a, audio };
+    state.item = { cat, q: audio && phase === "play" ? "Qui interpr\xE8te cet extrait ?" : q, a, audio };
     if (u.role === "host") state.item.song = song;
     if (phase === "reveal") Object.assign(state.item, { k, e });
   }
@@ -4364,7 +4160,6 @@ function view(g, u, online) {
 var fresh;
 var init_game = __esm({
   "server/game.mjs"() {
-    init_hits();
     init_bank();
     fresh = () => ({ phase: "lobby", teams: [], rev: 0, round: 0, expires: Date.now() + 864e5 });
   }

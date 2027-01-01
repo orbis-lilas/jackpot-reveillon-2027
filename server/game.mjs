@@ -1,4 +1,3 @@
-import {hits} from './hits.mjs'
 import {bank} from './bank.mjs';
 export const fresh = () => ({phase:'lobby',teams:[],rev:0,round:0,expires:Date.now()+86400000});
 function check(v,msg='Commande invalide'){if(!v) throw Error(msg)}
@@ -22,7 +21,7 @@ function prepare(s){
   })
   const pools=s.order.map(i=>{
     check(Number.isInteger(i)&&i>=0&&i<7)
-    const items=i===6&&s.hits?[...hits]:bank.filter(x=>x.cat===i)
+    const items=bank.filter(x=>x.cat===i)
     return s.mix?shuffle(items):items
   })
   let count=s.count
@@ -33,7 +32,7 @@ function prepare(s){
   return out.map(item=>{
     const ids=item.a.map((_,i)=>i)
     if(ids.length===4)shuffle(ids)
-    return {...item,a:ids.map(i=>item.a[i]),k:ids.indexOf(item.k),audio:item.song!==undefined && s.audio?.includes(item.song)}
+    return {...item,a:ids.map(i=>item.a[i]),k:ids.indexOf(item.k),audio:s.edition===2 && item.song!==undefined && s.audio?.includes(item.song)}
   })
 }
 export function points(ms,limit){return Math.max(500,Math.min(1000,1000-Math.round(500*ms/limit)))}
@@ -117,7 +116,7 @@ export function view(g,u,online){
   const state={phase,rev,start,end,duration,round,i,total:g.deck?.length,teams,me:t?.id,pick:g.answers?.[t?.id]?.pick}
   if(phase==='play'||phase==='reveal'){
     const {q,a,k,e,cat,audio,song}=g.deck[i]
-    state.item={cat,q:audio&&phase==='play'?'Quel titre entendez-vous ?':q,a,audio}
+    state.item={cat,q:audio&&phase==='play'?'Qui interprète cet extrait ?':q,a,audio}
     if(u.role==='host')state.item.song=song
     if(phase==='reveal')Object.assign(state.item,{k,e})
   }

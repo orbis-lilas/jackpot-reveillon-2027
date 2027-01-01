@@ -20,12 +20,12 @@ const role=isTV?'host':'team',key='jackpot:'+role+':'+code
 let secret,opts={seconds:20,count:105,order:[0,1,2,3,4,5,6],mix:true,extra:[]}
 try{
  secret=recovery||localStorage.getItem(key)||token();localStorage.setItem(key,secret)
- if(isTV)opts=JSON.parse(localStorage.getItem('jackpot:options'))||opts
+ if(isTV)opts=JSON.parse(localStorage.getItem('jackpot:options:v2'))||opts
 }catch{secret=secret||recovery||token()}
 document.body.className=isTV?'tv':'phone'
 $('voice').checked=isTV
 $('voice').onchange=()=>{if($('voice').checked&&!voiceBank.length)preloadVoices()}
-let french=false,loading80=false
+let packLoaded=false,loading80=false
 let socket,game,offline=true,stopped=false,delay=450,lastMessage,offset=0,rtt=Infinity,pending,lastTick,alarm,toastTimer,editing=false
 const time=()=>Date.now()+offset
 function toast(text){$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',4300)}
@@ -91,22 +91,22 @@ function lobby(old){
  QR.toCanvas($('qr'),link,{width:500,margin:3,errorCorrectionLevel:'M',color:{dark:'#100d20'}})
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(link);toast('Lien copié')}catch{prompt('Lien des équipes',link)}}
  $('options').onclick=setup
- $('launch').onclick=()=>{unlock();keepAwake();send({type:'start',s:{...opts,hits:french,audio:ctx&&master.gain.value>0?[...clips.keys()]:[]}})}
- $('summary').insertAdjacentHTML('afterend','<div id="hitsPanel"><label class="import80" for="hits">♫ Charger le MP3 Bleu blanc hits 80</label><input id="hits" type="file" accept=".mp3,audio/mpeg" hidden><button id="forget80" hidden>Revenir à la sélection initiale</button></div>')
+ $('launch').onclick=()=>{unlock();keepAwake();send({type:'start',s:{...opts,edition:2,hits:packLoaded,audio:ctx&&master.gain.value>0?[...clips.keys()]:[]}})}
+ $('summary').insertAdjacentHTML('afterend','<div id="hitsPanel"><label class="import80" for="hits">♫ Charger le MP3 · Édition 2</label><input id="hits" type="file" accept=".mp3,audio/mpeg" hidden><button id="forget80" hidden>Retirer le MP3</button></div>')
  $('hits').onchange=async e=>{
    const f=e.target.files[0];if(!f)return
    unlock();e.target.value=''
-   if(f.size!==7654340)return toast('Sélectionnez le MP3 Bleu blanc hits 80 de 5 min 19 s.')
+   if(f.size!==5401748&&f.size!==15850938)return toast('Sélectionnez le MP3 Blind-test-2.mp3 fourni avec l’édition 2.')
    await loadHits(await f.arrayBuffer(),true)
  }
  $('forget80').onclick=async()=>{
    try{await localMix('delete')}catch{}
-   french=false;clips.clear();summary();$('forget80').hidden=true
+   packLoaded=false;clips.clear();summary();$('forget80').hidden=true
    document.querySelector('.import80').hidden=false
  }
  summary()
- if(french){$('forget80').hidden=false;document.querySelector('.import80').hidden=true}
- else localMix('get').then(data=>{if(data&&!french&&!loading80)loadHits(data,false)}).catch(()=>{})
+ if(packLoaded){$('forget80').hidden=false;document.querySelector('.import80').hidden=true}
+ else localMix('get').then(data=>{if(data&&!packLoaded&&!loading80)loadHits(data,false)}).catch(()=>{})
  }
  $('ready').textContent=ready+' / 3'
  $('teams').innerHTML=Array.from({length:3},(_,i)=>{
@@ -117,7 +117,7 @@ function lobby(old){
  $('launch').disabled=loading80||offline||ready!==3
  if(old&&ready>old.teams.filter(t=>t.online).length)effect('join')
 }
-function summary(){if(!$('summary'))return;$('summary').textContent=(french?'Hits 80 · '+Math.min(opts.seconds,15)+' s · ':'')+opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   '+clips.size+'/15 extraits'}
+function summary(){if(!$('summary'))return;$('summary').textContent=(packLoaded?'Blind test · '+Math.min(opts.seconds,15)+' s · ':'')+opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   '+clips.size+'/15 extraits'}
 let selectedColor=0,selectedFace=0
 function join(me){
  if(me&&!editing){
@@ -139,7 +139,7 @@ function join(me){
 }
 function setup(){
  const d=$('settings')
- d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger dans chaque catégorie</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>' + (french?'Bleu blanc hits 80 · 15 extraits de 15 secondes conservés dans ce navigateur.':'Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.') + '</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et passent en dernier.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
+ d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger dans chaque catégorie</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>' + (packLoaded?'Édition 2 · 15 extraits de 15 secondes conservés dans ce navigateur.':'Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.') + '</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et passent en dernier.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
  function cap(full=false){
    const mx=opts.order.length*15+opts.extra.length
    $('max').textContent=mx;$('count').max=mx
@@ -166,9 +166,9 @@ function setup(){
    if(!q||!ex||rest.includes('')||new Set(rest).size!==4||opts.extra.length>=30)return alert('Quatre réponses distinctes et tous les champs sont requis. Maximum 30 questions.')
    const full=+$('count').value===+$('count').max;opts.extra.push({q,a:rest,k:0,e:ex});$('extra').reset();list();cap(full)
  }
- $('files').innerHTML=(french?frenchHits:tracks).map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
- if(french){
-   $('files').innerHTML=frenchHits.map((t,i)=>'<p>'+(i+1)+' · '+safe(t)+'</p>').join('')
+ $('files').innerHTML=tracks.map((t,i)=>'<div><label>'+safe(t)+'<input type="file" accept="audio/*"></label><button>'+(clips.has(i)?'✓ Retirer':'Indice')+'</button></div>').join('')
+ if(packLoaded){
+   $('files').innerHTML=tracks.map((t,i)=>'<p>'+(i+1)+' · '+safe(t)+'</p>').join('')
  }else [...$('files').children].forEach((row,i)=>{
    const b=row.querySelector('button'),f=row.querySelector('input')
    b.onclick=()=>{clips.delete(i);f.value='';b.textContent='Indice'}
@@ -187,7 +187,7 @@ function setup(){
  $('closeDialog').onclick=()=>{
   cap();if(!opts.count)return
   opts.count=Math.floor(opts.count);opts.mix=$('mix').checked;opts.seconds=Math.min(60,Math.max(5,Math.round(+$('seconds').value||20)))
-  try{localStorage.setItem('jackpot:options',JSON.stringify(opts))}catch{}
+  try{localStorage.setItem('jackpot:options:v2',JSON.stringify(opts))}catch{}
   d.close();summary()
  }
  d.showModal()
@@ -284,7 +284,7 @@ function localMix(op,value){
   db.onsuccess=()=>{
    const tx=db.result.transaction('mix',op==='get'?'readonly':'readwrite')
    const store=tx.objectStore('mix')
-   const req=op==='put'?store.put(value,'hits80'):store[op]('hits80')
+   const req=op==='put'?store.put(value,'edition2'):store[op]('edition2')
    tx.oncomplete=()=>{db.result.close();resolve(req.result)}
    tx.onabort=()=>{db.result.close();reject(tx.error)}
   }
@@ -298,10 +298,11 @@ async function loadHits(bytes,save){
  try{
   const decoder=new OfflineAudioContext(2,1,44100)
   const mix=await decoder.decodeAudioData(bytes.slice(0))
-  if(Math.abs(mix.duration-318.93)>.3)throw Error()
+  const raw=bytes.byteLength===15850938
+  if(Math.abs(mix.duration-(raw?660.45:225))>.3)throw Error()
   const buffers=[]
   for(let i=0;i<15;i++){
-   const start=Math.round((7.65+20.6*i)*mix.sampleRate)
+   const start=Math.round((raw?[19,85,114,145,211,243,277,304,335,365,395,436,456,589,626][i]:15*i)*mix.sampleRate)
    const part=decoder.createBuffer(mix.numberOfChannels,15*mix.sampleRate,mix.sampleRate)
    for(let c=0;c<mix.numberOfChannels;c++){
     const dest=part.getChannelData(c)
@@ -310,9 +311,9 @@ async function loadHits(bytes,save){
    }
    buffers.push(part)
   }
-  buffers.forEach((v,i)=>clips.set(i,v));french=true;label.hidden=true
+  buffers.forEach((v,i)=>clips.set(i,v));packLoaded=true;label.hidden=true
   $('forget80').hidden=false;summary()
   if(save)try{await localMix('put',bytes)}catch{toast('Extraits prêts pour cet onglet seulement.')}
  }catch{toast('Décodage impossible. Vérifiez le fichier MP3.')}
- finally{loading80=false;alertNet(offline);label.textContent='♫ Charger le MP3 Bleu blanc hits 80'}
+ finally{loading80=false;alertNet(offline);label.textContent='♫ Charger le MP3 · Édition 2'}
 }

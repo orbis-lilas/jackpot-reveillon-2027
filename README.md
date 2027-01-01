@@ -22,15 +22,11 @@ Avec les réglages par défaut, les 105 questions prennent au maximum environ 47
 
 Le tirage répartit les places entre les catégories actives dans l’ordre choisi. Les éventuelles places restantes vont aux premières catégories. Le mélange s’applique à l’intérieur de chaque catégorie. Le mode estimations utilise quatre propositions chiffrées. Jusqu’à 30 questions personnelles peuvent être ajoutées, avec quatre choix et une explication. Elles sont prioritaires dans le décompte et passent à la fin. Les réglages sont conservés dans le navigateur.
 
-## Blind test
+## Blind test · Édition 2
 
-Pour la compilation **Bleu blanc hits 80**, cliquer sous le bouton Lancer sur **Charger le MP3 Bleu blanc hits 80** et sélectionner le MP3 original de 5 min 19 s fourni pour cette soirée. Le navigateur extrait automatiquement les quinze passages de 15 secondes et garde la compilation sur cet appareil dans IndexedDB. Attendre la mention **15/15 extraits**. La manche dure 15 secondes par question, ou moins si le réglage général est inférieur. Pour effacer la compilation locale et rétablir les quinze titres initiaux, cliquer sur **Revenir à la sélection initiale**.
+Sur la TV, cliquer sur **Charger le MP3 · Édition 2** et sélectionner **Blind-test-2.mp3** du dossier extrait ou la compilation originale **Blind Test Musique Année 80.mp3** de 11 minutes. Attendre **15/15 extraits**. Le navigateur conserve le MP3 localement. Le bouton **Retirer le MP3** efface cette copie. Chaque équipe choisit l’interprète parmi quatre propositions en 15 secondes maximum.
 
-### Sélection initiale
-
-Dans **Réglages → Blind test**, associer à chaque titre un court extrait dont la diffusion est autorisée. Préférer des MP3 ou WAV de 20 secondes ou moins. Le bouton **Retirer** confirme le décodage. Aucun enregistrement commercial n’est inclus. Les fichiers restent dans la mémoire de l’onglet du présentateur. Recharger la page les efface.
-
-Le son sort sur la TV. Les trois équipes choisissent parmi quatre titres. Un fichier absent, illisible ou terminé en avance donne lieu à un indice. Si le présentateur recharge l’onglet en cours de jeu, les prochains extraits basculent sur les indices. Le titre et l’artiste apparaissent à la révélation. Les sons de jeu utilisent Web Audio et les applaudissements originaux ont été créés avec Sound.
+Sans compilation, le titre sert d’indice. On peut aussi charger des extraits individuels dans **Réglages → Blind test** pour la durée de l’onglet. Les morceaux restent privés et ne sont pas inclus dans le dépôt.
 
 ## Barème et reconnexion
 
