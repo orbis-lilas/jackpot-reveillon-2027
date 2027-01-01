@@ -18,9 +18,9 @@ La télévision annonce le résultat de la manche avec une voix française et hu
 
 ## Choisir une durée de soirée
 
-Avec les réglages par défaut, les 105 questions prennent au maximum environ 47 minutes, hors aléas réseau. Pour une partie d’environ 15 minutes au plus, choisir 32 questions à 20 secondes. Dès la troisième réponse, la révélation commence. Elle dure 6,5 secondes et donne le classement actualisé.
+Avec les réglages par défaut, les 105 questions prennent au maximum environ 53 minutes, hors aléas réseau. Pour une partie d’environ 15 minutes au plus, choisir 30 questions à 20 secondes. Dès la troisième réponse, la révélation commence. Elle dure 10 secondes et donne le classement actualisé.
 
-Le tirage répartit les places entre les catégories actives dans l’ordre choisi. Les éventuelles places restantes vont aux premières catégories. Le mélange s’applique à l’intérieur de chaque catégorie. Le mode estimations utilise quatre propositions chiffrées. Jusqu’à 30 questions personnelles peuvent être ajoutées, avec quatre choix et une explication. Elles sont prioritaires dans le décompte et passent à la fin. Les réglages sont conservés dans le navigateur.
+Le tirage répartit les places entre les catégories actives dans l’ordre choisi. Les éventuelles places restantes vont aux premières catégories. Par défaut, le jeu alterne les catégories au hasard et évite deux questions du même thème à la suite dès que possible. Décochez le mélange pour jouer par catégorie. Le mode estimations utilise quatre propositions chiffrées. Jusqu’à 30 questions personnelles peuvent être ajoutées, avec quatre choix et une explication. Elles sont prioritaires dans le décompte et passent à la fin uniquement si le mélange est désactivé. Les réglages sont conservés dans le navigateur.
 
 ## Blind test · Édition 2
 

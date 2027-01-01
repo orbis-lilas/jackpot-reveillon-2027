@@ -4007,6 +4007,19 @@ function shuffle(a) {
   }
   return a;
 }
+function interleave(groups) {
+  const out = [];
+  let left = groups.reduce((sum, g) => sum + g.length, 0), last;
+  while (left) {
+    const active = groups.filter((g) => g.length);
+    const choices = active.filter((g) => g !== last);
+    const next = choices.find((g) => g.length * 2 > left) || choices[Math.floor(Math.random() * choices.length)] || last;
+    out.push(next.pop());
+    last = next;
+    left--;
+  }
+  return out;
+}
 function prepare(s) {
   check(s && Array.isArray(s.order) && new Set(s.order).size === s.order.length);
   check(Array.isArray(s.extra) && s.extra.length <= 30);
@@ -4025,7 +4038,8 @@ function prepare(s) {
   check(Number.isInteger(count) && count >= 1 && count <= 15 * pools.length + extra.length, "Nombre de questions invalide");
   const selected = extra.slice(0, count);
   count -= selected.length;
-  const out = pools.flatMap((p, i) => p.slice(0, Math.floor(count / pools.length) + (i < count % pools.length ? 1 : 0))).concat(selected);
+  const groups = pools.map((p, i) => p.slice(0, Math.floor(count / pools.length) + (i < count % pools.length ? 1 : 0)));
+  const out = s.mix ? interleave([...groups, shuffle(selected)]) : groups.flat().concat(selected);
   return out.map((item) => {
     const ids = item.a.map((_, i) => i);
     if (ids.length === 4) shuffle(ids);
@@ -4064,7 +4078,7 @@ function reveal(g, now) {
   }
   g.phase = "reveal";
   g.start = now;
-  g.end = now + 6500;
+  g.end = now + 1e4;
   g.rev++;
 }
 function tick(g, now) {

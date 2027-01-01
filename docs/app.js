@@ -20,7 +20,11 @@ const role=isTV?'host':'team',key='jackpot:'+role+':'+code
 let secret,opts={seconds:20,count:105,order:[0,1,2,3,4,5,6],mix:true,extra:[]}
 try{
  secret=recovery||localStorage.getItem(key)||token();localStorage.setItem(key,secret)
- if(isTV)opts=JSON.parse(localStorage.getItem('jackpot:options:v2'))||opts
+ if(isTV){
+  const saved=JSON.parse(localStorage.getItem('jackpot:options:v2'))
+  if(saved)opts={...saved,mix:saved.mixedEdition?saved.mix:true}
+  opts.mixedEdition=true
+ }
 }catch{secret=secret||recovery||token()}
 document.body.className=isTV?'tv':'phone'
 $('voice').checked=isTV
@@ -117,7 +121,7 @@ function lobby(old){
  $('launch').disabled=loading80||offline||ready!==3
  if(old&&ready>old.teams.filter(t=>t.online).length)effect('join')
 }
-function summary(){if(!$('summary'))return;$('summary').textContent=(packLoaded?'Blind test · '+Math.min(opts.seconds,15)+' s · ':'')+opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   '+clips.size+'/15 extraits'}
+function summary(){if(!$('summary'))return;$('summary').textContent=(packLoaded?'Blind test · '+Math.min(opts.seconds,15)+' s · ':'')+opts.count+' question'+(opts.count>1?'s':'')+'   ·   '+opts.seconds+' s par question   ·   10 s de pause   ·   '+clips.size+'/15 extraits'}
 let selectedColor=0,selectedFace=0
 function join(me){
  if(me&&!editing){
@@ -139,7 +143,7 @@ function join(me){
 }
 function setup(){
  const d=$('settings')
- d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger dans chaque catégorie</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>' + (packLoaded?'Édition 2 · 15 extraits de 15 secondes conservés dans ce navigateur.':'Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.') + '</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et passent en dernier.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
+ d.innerHTML='<div class="row"><h2>Réglages</h2><button id="closeDialog">Terminé ✓</button></div><div class="grid"><label>Durée en secondes<input id="seconds" type="number" min="5" max="60" value="'+opts.seconds+'"></label><label>Questions sur <span id="max"></span><input id="count" type="number" min="1" value="'+opts.count+'"></label></div><label class="check"><input type="checkbox" id="mix" '+(opts.mix?'checked':'')+'> Mélanger toutes les catégories et les questions</label><h3>Catégories et ordre de passage</h3><div id="order"></div><details><summary>Blind test · Importer des extraits</summary><p>' + (packLoaded?'Édition 2 · 15 extraits de 15 secondes conservés dans ce navigateur.':'Utilisez des extraits autorisés, idéalement de 20 s. Ils restent en mémoire sur cet appareil jusqu’au rechargement. Sans son, un indice prend le relais.') + '</p><div id="files"></div></details><details><summary>Questions personnalisées</summary><p>Les questions ajoutées sont prioritaires dans le décompte et sont incluses dans le mélange.</p><div id="custom"></div><form id="extra"><input placeholder="Votre question" required maxlength="140">'+[0,1,2,3].map(i=>'<input placeholder="'+(i?'Proposition incorrecte '+i:'Bonne réponse')+'" maxlength="50" required>').join('')+'<input placeholder="Explication" required maxlength="165"><button>Ajouter</button></form></details>'
  function cap(full=false){
    const mx=opts.order.length*15+opts.extra.length
    $('max').textContent=mx;$('count').max=mx
@@ -244,8 +248,8 @@ function render(old){
 function clock(){
  if(!$('clock')||!game)return
  const ms=Math.max(0,game.end-time()),sec=Math.ceil(ms/1000),live=game.phase==='play'
- $('clock').textContent=live?sec+' s':'✓'
- $('bar').style.transform='scaleX('+Math.min(1,ms/(live?game.duration:6500))+')'
+ $('clock').textContent=sec+' s'
+ $('bar').style.transform='scaleX('+Math.min(1,ms/(live?game.duration:game.end-game.start))+')'
  $('bar').classList.toggle('urgent',live&&sec<=5)
  if(live&&sec<=5&&sec>0&&sec!==lastTick){effect('tick');lastTick=sec}
  if(live&&!ms)document.querySelectorAll('.answer').forEach(x=>x.disabled=true)

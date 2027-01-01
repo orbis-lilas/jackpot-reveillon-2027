@@ -66,6 +66,8 @@ const logs=[]
  await phones[1].getByText('Le Rhin',{exact:false}).first().click()
  await phones[2].getByText('La Tamise',{exact:false}).first().click()
  await tv.waitForSelector('.explain',{timeout:30000})
+ assert.equal(await tv.evaluate(()=>game.end-game.start),10000)
+ assert(await tv.locator('.cue #clock').isVisible())
  const response=await tv.evaluate(()=>({teams:game.teams,elapsed:game.start}))
  console.log('points',response.teams.map(t=>t.score))
  assert(response.teams[0].score>=500&&response.teams[1].score===0&&response.teams[2].score>=500)

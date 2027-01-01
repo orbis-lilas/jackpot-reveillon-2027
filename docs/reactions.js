@@ -23,7 +23,7 @@ function resultScene(g,me){
  }).join('')
  const sub=isTV?(ok?(wins.length===3?'Carton plein !':wins.length===2?'Deux équipes ont trouvé !':'Une seule équipe a trouvé !'):'Tout le monde est tombé dans le piège !'):(ok?'Bien joué !':'La prochaine est pour vous !')
  return '<section class="reaction '+(ok?'victory':'defeat')+'"><div class="rays"></div><div class="shock"></div><canvas class="rain"></canvas>'+
- '<div class="cue"><span>'+names[q.cat]+'</span><span>'+(g.i+1)+' / '+g.total+'</span></div><div class="rail"><div id="bar"></div></div><span id="clock" hidden></span>'+
+ '<div class="cue"><span>'+names[q.cat]+'</span><span>'+(g.i+1)+' / '+g.total+'</span><span id="clock"></span></div><div class="rail"><div id="bar"></div></div>'+
  '<div class="shout"><span class="orn">'+(ok?'✦':'✕')+'</span><h1 aria-label="'+headline+'">'+[...headline].map((c,i)=>'<i style="--n:'+i+'">'+(c===' '?'&thinsp;':c)+'</i>').join('')+'</h1><span class="orn">'+(ok?'✦':'✕')+'</span></div>'+
  '<div class="subline">'+sub+'</div><div class="awards">'+tiles+'</div>'+
  '<div class="explain"><div>Bonne réponse</div><b>'+safe(q.a[q.k])+'</b><p>'+safe(q.cat===6?q.e.slice(q.a[q.k].length+3):q.e)+'</p></div></section>'

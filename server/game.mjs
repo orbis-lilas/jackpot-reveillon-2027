@@ -11,6 +11,18 @@ function shuffle(a){
   }
   return a
 }
+function interleave(groups){
+  const out=[]
+  let left=groups.reduce((sum,g)=>sum+g.length,0),last
+  while(left){
+    const active=groups.filter(g=>g.length)
+    const choices=active.filter(g=>g!==last)
+    // An absolute majority must play next to keep its remaining questions apart.
+    const next=choices.find(g=>g.length*2>left) || choices[Math.floor(Math.random()*choices.length)] || last
+    out.push(next.pop());last=next;left--
+  }
+  return out
+}
 function prepare(s){
   check(s && Array.isArray(s.order)&&new Set(s.order).size===s.order.length);
   check(Array.isArray(s.extra)&&s.extra.length<=30);
@@ -28,7 +40,8 @@ function prepare(s){
   check(Number.isInteger(count)&&count>=1&&count<=15*pools.length+extra.length,'Nombre de questions invalide')
   // Include custom questions first in the selection, distribute remaining slots evenly.
   const selected=extra.slice(0,count);count-=selected.length
-  const out=pools.flatMap((p,i)=>p.slice(0,Math.floor(count/pools.length)+(i<count%pools.length?1:0))).concat(selected)
+  const groups=pools.map((p,i)=>p.slice(0,Math.floor(count/pools.length)+(i<count%pools.length?1:0)))
+  const out=s.mix?interleave([...groups,shuffle(selected)]):groups.flat().concat(selected)
   return out.map(item=>{
     const ids=item.a.map((_,i)=>i)
     if(ids.length===4)shuffle(ids)
@@ -49,7 +62,7 @@ function reveal(g,now){
     t.win=ans?.pick===q.k;t.delta=t.win?points(ans.ms,g.duration):0;t.score+=t.delta
     if(t.win){t.hits++;t.ms+=ans.ms}
   }
-  g.phase='reveal';g.start=now;g.end=now+6500;g.rev++
+  g.phase='reveal';g.start=now;g.end=now+10000;g.rev++
 }
 export function tick(g,now){
   if(g.end && now>=g.end){
